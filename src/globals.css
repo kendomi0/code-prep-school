@@ -72,7 +72,7 @@ main {
 #landing-page-button-container a, 
 #landing-page-button-container a:visited, 
 #landing-page-button-container a:active {
-  color:#B6B6E0;
+  color:inherit;
 }
 
 .landing-page-button {
