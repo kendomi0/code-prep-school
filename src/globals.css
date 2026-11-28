@@ -69,7 +69,9 @@ main {
   gap:2rem;
 }
 
-#landing-page-button-container a, a:visited, a:active {
+#landing-page-button-container a, 
+#landing-page-button-container a:visited, 
+#landing-page-button-container a:active {
   color:#B6B6E0;
 }
 
