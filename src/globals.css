@@ -45,16 +45,17 @@ main {
   display: flex;
   flex-direction: column;
   gap: 3rem;
+  padding: 3rem 0rem;
 }
 
 #tagline {
-  max-width: 75%;
-  font-size: 4.5rem;
+  max-width: 70%;
+  font-size: clamp(2rem + 0.5vw, 3vw + 1rem, 4rem);
   text-wrap: balance;
 }
 
 #site-description {
-  font-size: 1.5rem;
+  font-size: clamp(0.7rem, 1rem + 1vw, 1.5rem);
 }
 
 #landing-page-button-container {
@@ -439,10 +440,6 @@ math {
     max-width: 100%;
   }
 
-  #tagline {
-    font-size: 4.5rem;
-  }
-
   pre {
     max-width: 95%;
   }
@@ -499,5 +496,22 @@ math {
   }
   td:nth-of-type(4):before {
     content: "Reason";
+  }
+}
+
+@media (max-width: 640px) {
+  #landing-page-button-container {
+    flex-direction: column;
+    width: 50rem;
+    align-items: center;
+  }
+
+  .landing-page-button {
+    width:17rem;
+    font-size:1rem;
+  }
+
+  #tagline {
+    text-wrap: wrap;
   }
 }
