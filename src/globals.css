@@ -65,7 +65,7 @@ main {
   gap:2rem;
 }
 
-#landing-page-button-container a, a:hover, a:visited, a:active {
+#landing-page-button-container a, a:visited, a:active {
   color:#B6B6E0;
 }
 
@@ -76,11 +76,17 @@ main {
   background-color: #1F1F36;
   border: 1px solid #4F4F75;
   text-align:left;
-  transition: 300ms background-color;
+  transition: 250ms background-color ease-in-out, 250ms color ease-in-out, 250ms border ease-in-out;
 }
 
 .landing-page-button:hover {
-  border-color: #c2c2df
+  background-color: #16162b;
+  border-color: #c2c2df;
+  color: #c2c2df !important;
+}
+
+.landing-page-button:focus-visible {
+  outline: 1px solid white;
 }
 
 
