@@ -1,4 +1,4 @@
-import { setLinks } from "../lib/links.js"
+import { setLinks } from "../lib/links.js";
 
 let appHeader = `
         <a data-link="home" class="title">CodePrepSchool</a>

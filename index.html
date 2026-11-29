@@ -20,16 +20,72 @@
       src="./src/shared/basic-page-setup.js"
     ></script>
   </head>
-  <body>
+  <body class="preload">
     <div class="wrapper">
       <header id="app-header"></header>
       <header id="mobile-header"></header>
       <main>
-        <div id="tagline">Coding basics, explained simply.</div>
+        <div id="landing-page-main-text">
+          <p id="tagline">Make algorithms feel as intuitive as addition.</p>
 
-        <div id="site-description">
-          Welcome to CodePrepSchool, where you can find explanations of
-          essential concepts for coders.
+          <p id="site-description">
+            One <span style="font-style: italic">interactive</span> step at a
+            time.
+          </p>
+
+          <div id="landing-page-button-container">
+            <a class="landing-page-button" data-link="time-complexity-basics">
+              <div class="landing-page-button-text">
+                <p class="landing-page-button-title">Time Complexity</p>
+                <svg
+                  class="landing-page-button-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="1.5em"
+                  height="1.5em"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 12h16m-7-7l7 7l-7 7"
+                  />
+                </svg>
+              </div>
+              <p class="landing-page-button-description">
+                Learn what contributes to a code's runtime.
+              </p>
+            </a>
+
+            <a class="landing-page-button" data-link="intro-to-algorithms">
+              <div class="landing-page-button-text">
+                <p class="landing-page-button-title">Algorithms</p>
+                <svg
+                  class="landing-page-button-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="1.5em"
+                  height="1.5em"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 12h16m-7-7l7 7l-7 7"
+                  />
+                </svg>
+              </div>
+              <p class="landing-page-button-description">
+                Learn how sorting and searching works, line by line.
+              </p>
+            </a>
+          </div>
         </div>
       </main>
       <footer>Github site by kendomi0</footer>

@@ -23,8 +23,8 @@ body {
   max-width: 100%;
 }
 
-p {
-  margin-bottom: 2em;
+.preload * {
+  transition: none !important;
 }
 
 main {
@@ -41,14 +41,83 @@ main {
   min-height: 100svh;
 }
 
+/* Landing page */
+#landing-page-main-text {
+  font-size: 1.5rem;
+  text-align: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 3rem 0rem;
+}
+
 #tagline {
-  font-size: 5rem;
+  max-width: 70%;
+  font-size: clamp(2rem + 0.5vw, 3vw + 1rem, 4rem);
+  text-wrap: balance;
 }
 
 #site-description {
-  font-size: 1.5rem;
+  font-size: clamp(0.7rem, 1rem + 1vw, 1.5rem);
 }
 
+#landing-page-button-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 2rem;
+}
+
+#landing-page-button-container a,
+#landing-page-button-container a:visited,
+#landing-page-button-container a:active {
+  color: inherit;
+}
+
+.landing-page-button {
+  max-width: 40%;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background-color: #1f1f36;
+  border: 1px solid #4f4f75;
+  text-align: left;
+  transition:
+    250ms background-color ease-in-out,
+    250ms color ease-in-out,
+    250ms border ease-in-out;
+}
+
+.landing-page-button:hover {
+  background-color: #16162b;
+  border-color: #c2c2df;
+  color: #c2c2df !important;
+}
+
+.landing-page-button:focus-visible {
+  outline: 1px solid white;
+}
+
+.landing-page-button-text {
+  display: flex;
+  justify-content: space-between;
+}
+
+.landing-page-button-icon {
+  flex-shrink: 0;
+  width: clamp(1.2rem, 1rem + 0.5vw, 1.5rem);
+}
+
+.landing-page-button-title {
+  font-size: 1.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.landing-page-button-description {
+  font-size: 1.1rem;
+}
+
+/* Footer */
 footer {
   background-color: #1d1d2b;
   padding: 20px;
@@ -289,6 +358,10 @@ header {
   padding-bottom: 10px;
 }
 
+.page-body p {
+  margin-bottom: 2em;
+}
+
 .message {
   margin-top: 10px;
   font-weight: 600;
@@ -391,10 +464,6 @@ math {
     max-width: 100%;
   }
 
-  #tagline {
-    font-size: 4.5rem;
-  }
-
   pre {
     max-width: 95%;
   }
@@ -451,5 +520,22 @@ math {
   }
   td:nth-of-type(4):before {
     content: "Reason";
+  }
+}
+
+@media (max-width: 640px) {
+  #landing-page-button-container {
+    flex-direction: column;
+    width: 50rem;
+    align-items: center;
+  }
+
+  .landing-page-button {
+    width: 17rem;
+    font-size: 1rem;
+  }
+
+  #tagline {
+    text-wrap: wrap;
   }
 }
