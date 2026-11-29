@@ -14,21 +14,24 @@ My intention with this website is to describe programming concepts in accessible
 - Vite: Bundles code and dependencies
 
 ### Dev Tooling
+
 - ESLint: Enforces code quality and consistency
 - Prettier: Automatic code formatting
 
 ## Concepts Covered
+
 - Time complexity
-    - Basics and importance of time complexity
-    - Time complexity of built-in methods
-    - Time complexity types: constant, linear, quadratic
-    - Big O-notation
+  - Basics and importance of time complexity
+  - Time complexity of built-in methods
+  - Time complexity types: constant, linear, quadratic
+  - Big O-notation
 - Algorithms
-    - What an algorithm is, how it works, what they're used for
-    - Insertion sort
-    - Bubble sort
+  - What an algorithm is, how it works, what they're used for
+  - Insertion sort
+  - Bubble sort
 
 ## Interactive Features
+
 - Step-by-step bubble sort animation
 
 ![Step-step bubble sort animation](./assets/screenshots/bubble-sort-animation.gif)
@@ -46,11 +49,13 @@ My intention with this website is to describe programming concepts in accessible
 ![Time complexity quiz](./assets/screenshots/time-complexity-quiz.gif)
 
 ## Future Additions
+
 - Insertion sort animation
 - Conceptual breakdowns and animations for additional algorithms: merge sort, binary search
 - Important programming practices: refactoring, debugging, and version control
 
 ## Run Locally
+
 ```
 git clone https://github.com/kendomi0/code-prep-school
 cd code-prep-school

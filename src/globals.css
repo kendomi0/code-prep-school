@@ -43,7 +43,7 @@ main {
 
 /* Landing page */
 #landing-page-main-text {
-  font-size:1.5rem;
+  font-size: 1.5rem;
   text-align: center;
   align-items: center;
   display: flex;
@@ -63,26 +63,29 @@ main {
 }
 
 #landing-page-button-container {
-  display:flex;
-  flex-direction:row;
+  display: flex;
+  flex-direction: row;
   justify-content: center;
-  gap:2rem;
+  gap: 2rem;
 }
 
-#landing-page-button-container a, 
-#landing-page-button-container a:visited, 
+#landing-page-button-container a,
+#landing-page-button-container a:visited,
 #landing-page-button-container a:active {
-  color:inherit;
+  color: inherit;
 }
 
 .landing-page-button {
-  max-width:40%;
-  padding:2rem;
-  border-radius:1.5rem;
-  background-color: #1F1F36;
-  border: 1px solid #4F4F75;
-  text-align:left;
-  transition: 250ms background-color ease-in-out, 250ms color ease-in-out, 250ms border ease-in-out;
+  max-width: 40%;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background-color: #1f1f36;
+  border: 1px solid #4f4f75;
+  text-align: left;
+  transition:
+    250ms background-color ease-in-out,
+    250ms color ease-in-out,
+    250ms border ease-in-out;
 }
 
 .landing-page-button:hover {
@@ -107,11 +110,11 @@ main {
 
 .landing-page-button-title {
   font-size: 1.8rem;
-  margin-bottom:0.9rem;
+  margin-bottom: 0.9rem;
 }
 
 .landing-page-button-description {
-  font-size:1.1rem;
+  font-size: 1.1rem;
 }
 
 /* Footer */
@@ -356,7 +359,7 @@ header {
 }
 
 .page-body p {
-  margin-bottom:2em;
+  margin-bottom: 2em;
 }
 
 .message {
@@ -528,8 +531,8 @@ math {
   }
 
   .landing-page-button {
-    width:17rem;
-    font-size:1rem;
+    width: 17rem;
+    font-size: 1rem;
   }
 
   #tagline {
