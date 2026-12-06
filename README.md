@@ -1,22 +1,30 @@
 # Code Prep School
 
-**[View Live Demo](https://kendomi0.github.io/code-prep-school/)**
+**[View Live Demo](https://code-prep-school.vercel.app/)**
+
+![Landing page](./assets/screenshots/landing-page.png)
 
 This website teaches coding fundamentals, such as time complexity and algorithms, with code snippets and interactive elements, including time complexity visualization, step-by-step animations of algorithms, and quizzes with feedback.
 
 My intention with this website is to describe programming concepts in accessible terms. I noticed that some coding resources are written in ways that may be difficult to understand for aspiring learners with limited programming experience, and thus was inspired to build a website with a simplified pedagogical approach.
 
-## Technologies Used
+## Tech Stack
 
-- HTML: Structure
-- CSS: Visual styling
-- JavaScript: Interactivity
-- Vite: Bundles code and dependencies
+### Frontend
 
-### Dev Tooling
+- HTML
+- CSS
+- JavaScript
 
-- ESLint: Enforces code quality and consistency
-- Prettier: Automatic code formatting
+### Tooling
+
+- Vite
+- ESLint
+- Prettier
+
+### Deployment
+
+- Vercel
 
 ## Concepts Covered
 
