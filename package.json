@@ -24,20 +24,26 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@testing-library/jest-dom": "^6.9.1",
+    "@types/jest": "^30.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.8.1",
     "globals": "^17.11.0",
-    "jest": "^30.4.2",
+    "jest": "^30.5.2",
     "jsdom": "^28.1.0",
     "prettier": "3.8.3",
     "vite": "^8.2.0",
     "vitest": "^4.1.8"
   },
   "allowScripts": {
-    "unrs-resolver@1.12.2": true
+    "unrs-resolver@1.12.2": true,
+    "@parcel/watcher@2.6.0": true
   },
   "dependencies": {
     "chart.js": "^4.5.1",
     "eslint-plugin-vitest-globals": "^1.6.1",
-    "highlight.js": "^11.11.1"
+    "highlight.js": "^11.11.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   }
 }
