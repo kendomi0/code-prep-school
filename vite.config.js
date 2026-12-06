@@ -5,7 +5,6 @@ import { fileURLToPath } from "url";
 const __dirname = process.cwd();
 
 export default defineConfig({
-  base: "/code-prep-school/",
   build: {
     rollupOptions: {
       input: {
