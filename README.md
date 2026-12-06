@@ -8,18 +8,23 @@ This website teaches coding fundamentals, such as time complexity and algorithms
 
 My intention with this website is to describe programming concepts in accessible terms. I noticed that some coding resources are written in ways that may be difficult to understand for aspiring learners with limited programming experience, and thus was inspired to build a website with a simplified pedagogical approach.
 
-## Technologies Used
+## Tech Stack
 
-- HTML: Structure
-- CSS: Visual styling
-- JavaScript: Interactivity
-- Vite: Bundles code and dependencies
-- Vercel: Deployment
+### Frontend
 
-### Dev Tooling
+- HTML
+- CSS
+- JavaScript
 
-- ESLint: Enforces code quality and consistency
-- Prettier: Automatic code formatting
+### Tooling
+
+- Vite
+- ESLint
+- Prettier
+
+### Deployment
+
+- Vercel
 
 ## Concepts Covered
 
