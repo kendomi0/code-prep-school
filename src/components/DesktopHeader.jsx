@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom'
+
 export function DesktopHeader() {
     return (
         <header>
-            <a data-link="home" className="title">CodePrepSchool</a>
+            <Link to="/" className="title">CodePrepSchool</Link>
             <nav className="nav-dropdown">
                 <div className="dropdown" id="dropdown-time-complexity">
                     <div className="dropdown-title">
