@@ -1,0 +1,77 @@
+import { Line } from "react-chartjs-2";
+import { factorial } from "../../components/utils.js";
+import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement } from "chart.js";
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement);
+
+// Chart
+
+function generateData(xArr, yArr, formula, i1, i2, step = 1) {
+    for (let x = i1; x <= i2; x += step) {
+        xArr.push(x);
+        yArr.push(formula(x));
+    }
+}
+
+const xValues = [];
+const yConstant = [];
+const yLog = [];
+const yLinear = [];
+const yLinearithmic = [];
+const yQuad = [];
+const yExpo = [];
+const yFactorial = [];
+const xEndpoint = 30;
+const increment = 2;
+const gridColor = "#242323";
+
+generateData(xValues, yConstant, () => 1, 0, xEndpoint, increment);
+generateData([], yLog, (x) => Math.log2(x), 0, xEndpoint, increment);
+generateData([], yLinear, (x) => x, 0, xEndpoint, increment);
+generateData(
+  [],
+  yLinearithmic,
+  (x) => x * Math.log2(x),
+  0,
+  xEndpoint,
+  increment,
+);
+generateData([], yQuad, (x) => x * x, 0, xEndpoint, increment);
+generateData([], yExpo, (x) => 2 ** x, 0, xEndpoint, increment);
+generateData([], yFactorial, (x) => factorial(x), 0, xEndpoint, increment);
+
+
+export function ComplexityGraphChart() {
+  const data = {
+      labels:  xValues,
+      datasets: [
+        { label: "O(1)", data: yConstant, borderColor: "#530000" },
+        { label: "O(logn)", data: yLog, borderColor: "#C74440" },
+        { label: "O(n)", data: yLinear, borderColor: "#66620D" },
+        { label: "O(nlogn)", data: yLinearithmic, borderColor: "#348543" },
+        { label: "O(n²)", data: yQuad, borderColor: "#2D70B3" },
+        { label: "O(2ⁿ)", data: yExpo, borderColor: "#6042A6" },
+        { label: "O(n!)", data: yFactorial, borderColor: "#a13f94" },
+      ],
+    }
+  const options = {
+      plugins: {
+        legend: { display: false },
+      },
+      scales: {
+        x: {
+          grid: { color: gridColor },
+        },
+
+        y: {
+          min: 0,
+          max: 90,
+          grid: { color: gridColor },
+        },
+      },
+    }
+    return (
+    <div style={{ position: "relative", width: "100%", maxWidth: "600px" }}>
+      <Line data={data} options={options} />
+    </div>
+    )
+  };

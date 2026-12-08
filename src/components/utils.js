@@ -36,6 +36,16 @@ export function convertBoolean(boolean) {
   return "No";
 }
 
+export function factorial(x) {
+  let total = 1;
+
+  for (let i = x; i >= 1; i--) {
+    total = total * i;
+  }
+
+  return total;
+}
+
 export const ordinalNumbersList = {
   1: "first",
   2: "second",

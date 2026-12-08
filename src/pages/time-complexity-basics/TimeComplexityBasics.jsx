@@ -1,4 +1,5 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
+import { ComplexityGraphChart } from "./ComplexityGraph.jsx";
 import "./time-complexity-basics.css";
 
 export function TimeComplexityBasics() {
@@ -281,10 +282,7 @@ export function TimeComplexityBasics() {
               Factorial
             </button>
           </div>
-          <canvas
-            id="complexity-graph"
-            style={{ width: "100%", maxWidth: "600px" }}
-          ></canvas>
+          <ComplexityGraphChart />
         </div>
 
         <p id="constant-graph-disclaimer">
