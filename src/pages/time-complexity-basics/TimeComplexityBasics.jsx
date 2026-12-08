@@ -1,5 +1,5 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
-import { ComplexityGraphChart } from "./ComplexityGraph.jsx";
+import { ComplexityGraph } from "./ComplexityGraph.jsx";
 import "./time-complexity-basics.css";
 
 export function TimeComplexityBasics() {
@@ -262,28 +262,7 @@ export function TimeComplexityBasics() {
           hide graphs of their growth rates.
         </p>
 
-        <div id="graph">
-          <div id="btn-container">
-            <button id="constant-btn" className="complexity-btn">Constant</button>
-            <button id="logarithmic-btn" className="complexity-btn">
-              Logarithmic
-            </button>
-            <button id="linear-btn" className="complexity-btn">Linear</button>
-            <button id="linearithmic-btn" className="complexity-btn">
-              Linearithmic
-            </button>
-            <button id="quadratic-btn" className="complexity-btn">
-              Quadratic
-            </button>
-            <button id="exponential-btn" className="complexity-btn">
-              Exponential
-            </button>
-            <button id="factorial-btn" className="complexity-btn">
-              Factorial
-            </button>
-          </div>
-          <ComplexityGraphChart />
-        </div>
+        <ComplexityGraph />
 
         <p id="constant-graph-disclaimer">
           Disclaimer: O(1) doesn't necessarily mean the number of operations

@@ -3,7 +3,28 @@ import { factorial } from "../../components/utils.js";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement } from "chart.js";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement);
 
-// Chart
+// Toggle buttons for graph
+
+const complexities = ["constant", "logarithmic", "linear", "linearithmic", "quadratic", "exponential", "factorial"]
+
+function ComplexityButton({complexity}) {
+    const capitalizedComplexity = complexity[0].toUpperCase() + complexity.slice(1);
+    return (
+        <button id={`${complexity}-btn`} className="complexity-btn">
+        {capitalizedComplexity}
+        </button>
+    )
+}
+
+function ButtonContainer() {
+    return (
+        <div id="btn-container">
+          {complexities.map((complexity) => (
+              <ComplexityButton key={complexity} complexity={complexity} />
+          ))}
+        </div>
+    )
+}
 
 function generateData(xArr, yArr, formula, i1, i2, step = 1) {
     for (let x = i1; x <= i2; x += step) {
@@ -40,7 +61,7 @@ generateData([], yExpo, (x) => 2 ** x, 0, xEndpoint, increment);
 generateData([], yFactorial, (x) => factorial(x), 0, xEndpoint, increment);
 
 
-export function ComplexityGraphChart() {
+function ComplexityGraphChart() {
   const data = {
       labels:  xValues,
       datasets: [
@@ -75,3 +96,13 @@ export function ComplexityGraphChart() {
     </div>
     )
   };
+
+
+export function ComplexityGraph() {
+  return (
+    <div id="graph">
+      <ButtonContainer />
+      <ComplexityGraphChart />
+    </div>
+  )
+}
