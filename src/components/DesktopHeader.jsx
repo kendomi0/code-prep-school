@@ -11,9 +11,9 @@ export function DesktopHeader() {
                         <i className="fa-solid fa-caret-down"></i>
                     </div>
                     <div className="nav-links">
-                        <a data-link="time-complexity-basics" className="nav-item">
+                        <Link to="/time-complexity-basics" className="nav-item">
                             Time Complexity Basics
-                        </a>
+                        </Link>
                         <a data-link="built-in-methods" className="nav-item">
                             Built-In Methods
                         </a>

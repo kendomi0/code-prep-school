@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export function LandingPage() {
     return (
         <>
@@ -11,7 +13,7 @@ export function LandingPage() {
                 </p>
 
                 <div id="landing-page-button-container">
-                    <a className="landing-page-button" data-link="time-complexity-basics">
+                    <Link to="/time-complexity-basics" className="landing-page-button">
                     <div className="landing-page-button-text">
                         <p className="landing-page-button-title">Time Complexity</p>
                         <svg
@@ -35,7 +37,7 @@ export function LandingPage() {
                     <p className="landing-page-button-description">
                         Learn what contributes to a code's runtime.
                     </p>
-                    </a>
+                    </Link>
 
                     <a className="landing-page-button" data-link="intro-to-algorithms">
                     <div className="landing-page-button-text">
