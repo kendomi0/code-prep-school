@@ -1,5 +1,33 @@
-import { factorial, capitalize, count } from "../../components/utils.js";
+import { factorial, capitalize, count, isDecimal, isInScientificNotation } from "../../components/utils.js";
+import { useState, useRef } from 'react';
 
+const logComplexities = ["logarithmic", "linearithmic"]
+
+const complexityFunctions = (
+    {
+        logarithmic:  (n) => Math.log2(n),
+        linear:       (n) => n,
+        linearithmic: (n) => n * Math.log2(n),
+        quadratic:    (n) => n ** 2,
+        exponential:  (n) => 2 ** n,
+        factorial:    (n) => (factorial(n)),
+    }
+)
+
+function calculateComplexity({complexity, n}) {
+    let calculation = null;
+    const decimalPlaces = 3;
+    if (n) {
+        calculation = complexityFunctions[complexity](Number(n))
+        if (isInScientificNotation(calculation)) {
+            calculation = calculation.toExponential(decimalPlaces)
+        }
+        else if (isDecimal(calculation)) {
+            calculation = calculation.toFixed(decimalPlaces)
+        }
+    }
+    return calculation;
+}
 
 const bigOComplexities = {
     "constant": "O(1)",
@@ -31,39 +59,37 @@ function bigOHtml(bigO) {
     return bigO
 }
 
-function BigOWithCustomN({complexity, bigO}) {
+function BigOWithCustomN({complexity, bigO, n}) {
     const [bigOBeforeN, bigOAfterN, inBetween] = getBigOParts(bigO)
     if (complexity == "linearithmic") {
         return (
             <>
-            {bigOBeforeN}<span className="chosen-num"></span>{inBetween}<span className="chosen-num"></span>{bigOAfterN}
+            {bigOBeforeN}<span className="chosen-num">{n}</span>{inBetween}<span className="chosen-num">{n}</span>{bigOAfterN}
             </>
         )
     }
     if (complexity == "quadratic") {
         return (
             <>
-            {bigOBeforeN}<span className="chosen-num"></span><sup>2</sup>&#41;
+            {bigOBeforeN}<span className="chosen-num">{n}</span><sup>2</sup>&#41;
             </>
         )
     }
     if (complexity == "exponential") {
         return (
             <>
-            O&#40;2<span className="chosen-num"><sup></sup></span>&#41;
+            O&#40;2<span className="chosen-num">{n}<sup></sup></span>&#41;
             </>
         )
     }
     return (
         <>
-            {bigOBeforeN}<span className="chosen-num"></span>{bigOAfterN}
+            {bigOBeforeN}<span className="chosen-num">{n}</span>{bigOAfterN}
         </>
     )
 }
 
-function ComplexityExcerpt({complexity, bigO}) {
-    const logComplexities = ["logarithmic", "linearithmic"]
-
+function ComplexityExcerpt({complexity, bigO, n}) {
     if (complexity == "constant") {
         return (
             <>
@@ -73,33 +99,43 @@ function ComplexityExcerpt({complexity, bigO}) {
     }
     return (
         <>
-        When n=<span className="chosen-num"></span>, {bigOHtml(bigO)} = <BigOWithCustomN complexity={complexity} bigO={bigO} /> {logComplexities.includes(complexity) ? "≈" : "="} 
-        <span id={`${complexity}-ops`} className="ops"></span> operations.
+        When n=<span className="chosen-num">{n}</span>, {bigOHtml(bigO)} = <BigOWithCustomN complexity={complexity} bigO={bigO} n={n}/> {logComplexities.includes(complexity) ? "≈" : "="} 
+        <span id={`${complexity}-ops`} className="ops">{calculateComplexity({complexity, n})}</span> operations.
         </>
     )
 }
 
-function ComplexitySection() {
+function ComplexitySection({n}) {
     return (
         <>
             {Object.entries(bigOComplexities).map(([complexity, bigO], index) => (
                 <p key={complexity}>
-                    {index+1}. <span className="inline-code">{bigOHtml(bigO)}</span>: {capitalize(complexity)}{complexity == "linearithmic" ? "/loglinear" : ""} time complexity. <ComplexityExcerpt complexity={complexity} bigO={bigO} />
+                    {index+1}. <span className="inline-code">{bigOHtml(bigO)}</span>: {capitalize(complexity)}{complexity == "linearithmic" ? "/loglinear" : ""} time complexity. <ComplexityExcerpt complexity={complexity} bigO={bigO} n={n} />
                 </p> 
             ))}
         </>
     )
 }
 
+
 export function ComplexityCalculator() {
+    const refElement = useRef();
+
+    const [n, setN] = useState(null);
+
+    function handleClick() {
+        setN(refElement.current.value);
+    }
+
     return (
         <>
             <input
-                id="num-input"
-                type="number"
-                placeholder="Enter a number from 1 to 50"
+            id="num-input"
+            type="number"
+            placeholder="Enter a number from 1 to 50"
+            ref={refElement}
             />
-            <button id="demo-btn">Get results</button>
+            <button id="demo-btn" onClick={handleClick}>Get results</button>
             <div
                 id="invalid-number-input"
                 className="invalid-input-msg"
@@ -107,7 +143,7 @@ export function ComplexityCalculator() {
             >
                 Use a number from 1 to 50.
             </div>
-            <ComplexitySection />
+            <ComplexitySection n={n}/>
         </>
     )
 }

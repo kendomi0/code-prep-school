@@ -54,6 +54,14 @@ export function count(str, char) {
   return str.split(char).length - 1;
 }
 
+export function isDecimal(num) {
+  return String(num).includes(".")
+}
+
+export function isInScientificNotation(num) {
+  return String(num).includes("e")
+}
+
 export const ordinalNumbersList = {
   1: "first",
   2: "second",
