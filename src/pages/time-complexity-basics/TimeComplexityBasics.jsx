@@ -1,5 +1,6 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
 import { ComplexityGraph } from "./ComplexityGraph.jsx";
+import { ComplexityCalculator } from "./ComplexityCalculator.jsx";
 import "./time-complexity-basics.css";
 
 export function TimeComplexityBasics() {
@@ -192,70 +193,7 @@ export function TimeComplexityBasics() {
           the same regardless of specific edge cases.
         </p>
 
-        <input
-          id="num-input"
-          type="number"
-          placeholder="Enter a number from 1 to 50"
-        />
-        <button id="demo-btn">Get results</button>
-        <div
-          id="invalid-number-input"
-          className="invalid-input-msg"
-          style={{ display: "none" }}
-        >
-          Use a number from 1 to 50.
-        </div>
-
-        <p>
-          1. <span className="inline-code">O(1)</span>: Constant time complexity.
-          Input size is irrelevant, because the code always runs the same
-          number of times.
-        </p>
-
-        <p>
-          2. <span className="inline-code">O(logn)</span>: Logarithmic time
-          complexity. When n=<span className="chosen-num">&emsp;</span>, O(logn) =
-          O(log<span className="chosen-num">&emsp;</span>) &asymp;
-          <span id="log-ops" className="ops">&emsp;</span> operations.
-        </p>
-
-        <p>
-          3. <span className="inline-code">O(n)</span>: Linear time complexity.
-          When n=<span className="chosen-num"></span>, O(n) = O(<span
-            className="chosen-num"
-          ></span
-          >) = <span id="linear-ops" className="ops"></span> operations.
-        </p>
-
-        <p>
-          4. <span className="inline-code">O(nlogn)</span>: Linearithmic/loglinear
-          time complexity. When n=<span className="chosen-num"></span>, O(nlogn) =
-          O(<span className="chosen-num"></span>log<span className="chosen-num"></span
-          >) &asymp;
-          <span id="linearithmic-ops" className="ops"></span> operations.
-        </p>
-
-        <p>
-          5. <span className="inline-code">O(n<sup>2</sup>)</span>: Quadratic time
-          complexity. When n=<span className="chosen-num"></span>,
-          O(n<sup>2</sup>) = O(<span className="chosen-num"></span><sup>2</sup>) =
-          <span id="quadratic-ops" className="ops"></span> operations.
-        </p>
-
-        <p>
-          6. <span className="inline-code">O(2<sup>n</sup>)</span>: Exponential
-          time complexity. When n=<span className="chosen-num"></span>,
-          O(2<sup>n</sup>) = O(2<sup><span className="chosen-num"></span></sup>) =
-          <span id="exponential-ops" className="ops"></span> operations.
-        </p>
-
-        <p>
-          7. <span className="inline-code">O(n!)</span>: Factorial time
-          complexity. When n=<span className="chosen-num"></span>, O(n!) = O(<span
-            className="chosen-num"
-          ></span
-          >!) = <span id="factorial-ops" className="ops"></span> operations.
-        </p>
+        <ComplexityCalculator />
 
         <p>
           Below, click the different types of time complexities to view or

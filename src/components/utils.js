@@ -46,6 +46,14 @@ export function factorial(x) {
   return total;
 }
 
+export function capitalize(str) {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+export function count(str, char) {
+  return str.split(char).length - 1;
+}
+
 export const ordinalNumbersList = {
   1: "first",
   2: "second",
