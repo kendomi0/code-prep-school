@@ -16,7 +16,7 @@ export function TimeComplexityBasics() {
           Let&rsquo;s take a look at time complexity. Understanding time
           complexity is important because writing your code to run as quickly
           as possible (this is called
-          <span className="emphasis">optimization</span>) is essential. Code that
+          <span className="emphasis"> optimization</span>) is essential. Code that
           takes longer to run is prone to loading issues, especially if
           multiple users are running that code simultaneously.
         </p>
@@ -75,23 +75,23 @@ export function TimeComplexityBasics() {
           This code iterates through a list to find out if a user has already
           been registered with the system. This form of searching is called
           linear search. To read more about this specific type of algorithm,
-          check out the
-          <a data-link="intro-to-algorithms">Intro to Algorithms</a> page.
+          check out the 
+          <a data-link="intro-to-algorithms"> Intro to Algorithms</a> page.
         </p>
 
         <p>
           In the worst-case scenario, the user has either not been registered,
           or their name is last in the list of registered users. This would
           require the code to iterate through the entire list. For this code,
-          that would mean <span className="inline-code">inputted_user</span> is
+          that would mean <span className="inline-code"> inputted_user</span> is
           either not in the list, or equals "Bradley Newsom".
         </p>
 
         <p>
           In the best-case scenario, the user is both registered and is first
           in the list, so the for loop only needs to run once and then it
-          terminates. For this code, that would mean
-          <span className="inline-code">inputted_user</span> equals "Anna
+          terminates. For this code, that would mean 
+          <span className="inline-code"> inputted_user</span> equals "Anna
           Connell."
         </p>
 
@@ -130,7 +130,7 @@ export function TimeComplexityBasics() {
         <p>
           We use certain notations to express a code's time complexity. For
           worst-case, we use Big O notation:
-          <span className="inline-code">O(value)</span>.
+          <span className="inline-code"> O(value)</span>.
         </p>
 
         <p>
@@ -141,18 +141,18 @@ export function TimeComplexityBasics() {
 
         <p>
           For best-case, we use Omega(value), or
-          <span className="inline-code">&#937;(value)</span>.
+          <span className="inline-code"> &#937;(value)</span>.
         </p>
 
         <p>
           For average-case, we use Theta(value), or
-          <span className="inline-code">&#920;(value)</span>.
+          <span className="inline-code"> &#920;(value)</span>.
         </p>
 
         <p>
           Some resources use big O notation for all types of cases, but we'll
           use the precise notations here. But when referring to an algorithm's
-          <span className="italic">general</span> time complexity, you can use Big
+          <span className="italic"> general</span> time complexity, you can use Big
           O notation. When used in general, big O notation doesn't necessarily
           mean the algorithm's worst-case complexity; it's just the notation
           being used to describe the algorithm's "typical" time complexity in
@@ -215,8 +215,8 @@ export function TimeComplexityBasics() {
           been registered, or their name is at the end of the list of
           registered users. This would require the code to iterate through the
           entire list. This would result in a worst-case time complexity of
-          <span className="inline-code">O(n)</span>, for
-          <span className="inline-code">n</span> (number of items in list)
+          <span className="inline-code"> O(n)</span>, for
+          <span className="inline-code"> n</span> (number of items in list)
           operations.
         </p>
 
@@ -224,7 +224,7 @@ export function TimeComplexityBasics() {
           In the best-case scenario that the user is present in the list at
           the first position, the loop terminates after running once. This
           would result in a best-case time complexity of
-          <span className="inline-code">&#937;(1)</span>.
+          <span className="inline-code"> &#937;(1)</span>.
         </p>
 
         <p>
@@ -240,7 +240,7 @@ export function TimeComplexityBasics() {
           </math>
 
           ). However, since we drop constants when using Big O notation, we
-          would simplify this to <span className="inline-code">&#920;(n)</span>,
+          would simplify this to <span className="inline-code"> &#920;(n)</span>,
           as the time complexity would still be linear. Constants are
           unnecessary in Big O notation because it's more about the type of
           growth: constant, logarithmic, linear, etcetera. The exponent
@@ -249,7 +249,7 @@ export function TimeComplexityBasics() {
 
         <p>
           In addition to time complexity, there's also
-          <span className="emphasis">space complexity</span>, which is discussed
+          <span className="emphasis"> space complexity</span>, which is discussed
           less often.
         </p>
 
