@@ -122,9 +122,15 @@ export function ComplexityCalculator() {
     const refElement = useRef();
 
     const [n, setN] = useState(null);
-
+    
+    const [isValid, setValid] = useState(false);
+ 
     function handleClick() {
         setN(refElement.current.value);
+    }
+
+    function handleChange(e) {
+        setValid(e.currentTarget.value >= 1 && e.currentTarget.value <= 50)
     }
 
     return (
@@ -134,8 +140,9 @@ export function ComplexityCalculator() {
             type="number"
             placeholder="Enter a number from 1 to 50"
             ref={refElement}
+            onChange={handleChange}
             />
-            <button id="demo-btn" onClick={handleClick}>Get results</button>
+            <button id="demo-btn" onClick={handleClick} style={{cursor: isValid ? 'pointer' : 'not-allowed'}} className={isValid ? '' : 'inactive'} disabled={!isValid}>{isValid ? 'Get Results' : 'Enter a number from 1 to 50'}</button>
             <div
                 id="invalid-number-input"
                 className="invalid-input-msg"

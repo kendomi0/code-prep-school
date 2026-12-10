@@ -10,6 +10,10 @@
   min-width: 22px;
 }
 
+#demo-btn {
+  width: fit-content;
+}
+
 #num-input {
   margin-right: 10px;
 }
