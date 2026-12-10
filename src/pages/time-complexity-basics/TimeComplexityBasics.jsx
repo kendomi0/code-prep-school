@@ -1,12 +1,8 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
 import { ComplexityGraph } from "./ComplexityGraph.jsx";
 import { ComplexityCalculator } from "./ComplexityCalculator.jsx";
-import { Light as SyntaxHighlighter } from 'react-syntax-highlighter';
-import python from 'react-syntax-highlighter/dist/esm/languages/hljs/python';
-import irBlack from 'react-syntax-highlighter/dist/esm/styles/hljs/ir-black';
+import { CodeBlock } from "./../../components/CodeBlock.jsx";
 import "./time-complexity-basics.css";
-
-SyntaxHighlighter.registerLanguage('python', python);
 
 export function TimeComplexityBasics() {
     return (
@@ -60,7 +56,7 @@ export function TimeComplexityBasics() {
           worst-case, average-case, best-case, and notations in practice.
         </p>
 
-        <SyntaxHighlighter language="python" style={irBlack}>
+        <CodeBlock>
         {`
   registered_users = ["Anna Connell", "Jenny Maxwell", "Bradley Newsom"]
   inputted_user = input("Enter your full name: ") # Prompt to enter user's name
@@ -73,7 +69,7 @@ export function TimeComplexityBasics() {
   if not found: # If the user was not found (found is false), print this message
       print("User has not yet registered")
         `}
-        </SyntaxHighlighter>
+        </CodeBlock>
         
         <p>
           This code iterates through a list to find out if a user has already
