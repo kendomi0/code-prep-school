@@ -80,7 +80,7 @@ export function TimeComplexityBasics() {
           been registered with the system. This form of searching is called
           linear search. To read more about this specific type of algorithm,
           check out the 
-          <a data-link="intro-to-algorithms"> Intro to Algorithms</a> page.
+          {' '}<a data-link="intro-to-algorithms">Intro to Algorithms</a> page.
         </p>
 
         <p>
