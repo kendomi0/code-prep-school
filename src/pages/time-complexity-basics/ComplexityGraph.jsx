@@ -91,6 +91,8 @@ function ComplexityGraphChart({ activeMap }) {
       plugins: {
         legend: { display: false },
       },
+      maintainAspectRatio: false,
+      responsive: true,
       scales: {
         x: {
           grid: { color: gridColor },
@@ -104,7 +106,7 @@ function ComplexityGraphChart({ activeMap }) {
       },
     }
     return (
-    <div style={{ position: "relative", width: "100%", maxWidth: "600px" }}>
+    <div style={{ position: "relative", width: "100%", height: "30rem", maxWidth: "700px" }}>
       <Line data={data} options={options} />
     </div>
     )
