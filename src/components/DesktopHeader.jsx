@@ -14,9 +14,9 @@ export function DesktopHeader() {
                         <Link to="/time-complexity-basics" className="nav-item">
                             Time Complexity Basics
                         </Link>
-                        <a data-link="built-in-methods" className="nav-item">
+                        <Link to="/built-in-methods" className="nav-item">
                             Built-In Methods
-                        </a>
+                        </Link>
                         <a data-link="constant-time-complexity" className="nav-item">
                             Constant Time Complexity
                         </a>

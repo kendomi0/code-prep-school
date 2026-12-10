@@ -4,6 +4,7 @@ import { LandingPage } from "./pages/LandingPage.jsx";
 import { Wrapper } from "./components/Wrapper.jsx";
 import { Footer } from "./components/Footer.jsx";
 import { TimeComplexityBasics } from "./pages/time-complexity-basics/TimeComplexityBasics.jsx";
+import { BuiltInMethods } from "./pages/BuiltInMethods.jsx";
 
 export default function App() {
     return (
@@ -13,6 +14,7 @@ export default function App() {
                     <Routes>
                         <Route path="/" element={<LandingPage />} />
                         <Route path="/time-complexity-basics" element={<TimeComplexityBasics />} />
+                        <Route path="/built-in-methods" element={<BuiltInMethods />} />
                     </Routes>
                 <Footer />
             </Wrapper>
