@@ -78,7 +78,7 @@ function BigOWithCustomN({complexity, bigO, n}) {
     if (complexity == "exponential") {
         return (
             <>
-            O&#40;2<span className="chosen-num">{n}<sup></sup></span>&#41;
+            O&#40;2<span className="chosen-num"><sup>{n}</sup></span>&#41;
             </>
         )
     }
