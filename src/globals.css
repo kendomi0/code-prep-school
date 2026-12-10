@@ -385,8 +385,9 @@ header {
   font-style: italic;
 }
 
-code {
-  border-radius: 13px;
+pre {
+  border-radius:0.5rem;
+  overflow:hidden;
 }
 
 .new-section {
