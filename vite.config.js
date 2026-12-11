@@ -10,10 +10,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        timeComplexityQuiz: resolve(
-          __dirname,
-          "./src/pages/time-complexity-quiz/time-complexity-quiz.html",
-        ),
         introToAlgorithms: resolve(
           __dirname,
           "./src/pages/intro-to-algorithms/intro-to-algorithms.html",

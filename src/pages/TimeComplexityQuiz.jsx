@@ -1,8 +1,23 @@
-import "../../shared/basic-page-setup.js";
+import { PageLayout } from "../components/PageLayout.jsx";
+import { CodeBlock } from "../components/CodeBlock.jsx";
+import { Quiz } from "../components/Quiz/Quiz.jsx";
 
-const feedback = {
+const commonQuestion = "What is the time complexity of the given code?"
+const commonAnswers = {
+    a: "O(1)",
+    b: "O(n)",
+    c: "O(n²)"
+}
+
+const timeComplexityQnas = {
   q1: {
-    correct: "b",
+    question: commonQuestion,
+    code: `
+    tongue_twister = "Peter Piper picked a peck of pickled peppers."
+    print(tongue_twister.count("p"))
+    `,
+    answers: commonAnswers,
+    correct: "b", 
     messages: {
       a: "Not quite. It may seem like the time complexity would be constant because there are no explicitly written loops, but think about what the count() method actually does and how it would do it.",
       b: 'Correct! The time complexity is O(n), because the count() method internally iterates through every character in the object, which is tongue_twister, in order to find the number of total occurrences of the argument ("p") there are.',
@@ -11,6 +26,13 @@ const feedback = {
   },
 
   q2: {
+    question: commonQuestion,
+    code: `
+    num = 100
+    while num < 50:
+        print("Num is less than 50")
+    `,
+    answers: commonAnswers,
     correct: "a",
     messages: {
       a: "Correct! The time complexity is O(1), because the while loop never executes. Num is 100, and the while loop only runs when num is less than 50.",
@@ -20,6 +42,16 @@ const feedback = {
   },
 
   q3: {
+    question: commonQuestion,
+    code: `
+    state_capitals = {
+    "California": "Sacramento",
+    "New York": "Albany",
+    "Texas": "Austin",
+    }
+    print(state_capitals["Texas"])
+    `,
+    answers: commonAnswers,
     correct: "a",
     messages: {
       a: "Correct! Accessing a dictionary value using its key has a constant time complexity.",
@@ -29,6 +61,12 @@ const feedback = {
   },
 
   q4: {
+    question: commonQuestion,
+    code: `
+    students = ["Chloe", "Sam", "Sophia", "Marcus"]
+    students.insert(0, "Taylor")
+    `,
+    answers: commonAnswers,
     correct: "b",
     messages: {
       a: "Not quite. The insert() method adds the argument (Taylor) to the list at the given index (0), but think about what happens to the indices of the elements that follow it.",
@@ -38,6 +76,14 @@ const feedback = {
   },
 
   q5: {
+    question: commonQuestion,
+    code: `
+    n = 2
+    for i in range(n):
+        for j in range(5):
+            print(i, j)
+    `,
+    answers: commonAnswers,
     correct: "b",
     messages: {
       a: "Not quite. There are loops in this code that are dependent on input size.",
@@ -46,6 +92,15 @@ const feedback = {
     },
   },
   q6: {
+    question: commonQuestion,
+    code: `
+    name = "Mary "
+    middle_name = "Jenny"
+    for char in middle_name:
+        name += char
+    print(name)
+    `,
+    answers: commonAnswers,
     correct: "c",
     messages: {
       a: "Not quite. Take a deeper look at what exactly this code is doing.",
@@ -55,6 +110,18 @@ const feedback = {
   },
 
   q7: {
+    question: "What is the best-case time complexity of the given code? Assume target is a random digit from 1-5.",
+    code: `
+    for i in range(1, 6):
+    if i == target:
+        print("Target found")
+        break
+    `,
+    answers: {
+        a: " Ω(1)",
+        b: "Ω(n)",
+        c: "Ω(n²)",
+    },
     correct: "a",
     messages: {
       a: "Correct! In the best case, target is 1, so the loop only runs once.",
@@ -64,6 +131,16 @@ const feedback = {
   },
 
   q8: {
+    question: commonQuestion,
+    code: `
+    shows = ["Breaking Bad", "The Sopranos", "Friends"]
+    sitcoms = ["Friends", "Boy Meets World", "Happy Days"]
+    for sitcom in sitcoms:
+        if sitcom not in shows:
+            shows.append(sitcom)
+    print(shows)
+    `,
+    answers: commonAnswers,
     correct: "c",
     messages: {
       a: "Not quite. Look at the loops in this code, then think about what the code itself does.",
@@ -73,6 +150,12 @@ const feedback = {
   },
 
   q9: {
+    question: commonQuestion,
+    code: `
+    grades = [90, 85, 73, 61, 99, 88, 63]
+    (max(grades))
+    `,
+    answers: commonAnswers,
     correct: "b",
     messages: {
       a: "Not quite. Consider the behavior of the built-in method max().",
@@ -82,6 +165,13 @@ const feedback = {
   },
 
   q10: {
+    question: commonQuestion,
+    code: `
+    packing_list = {"clothes", "shoes", "passport"}
+    if "shoes" in packing_list:
+        print("Need to pack shoes")
+    `,
+    answers: commonAnswers,
     correct: "a",
     messages: {
       a: "Correct! Set lookup has a constant time complexity.",
@@ -91,16 +181,12 @@ const feedback = {
   },
 };
 
-document.querySelectorAll(".question").forEach((question) => {
-  const qid = question.dataset.qid;
-  const radios = question.querySelectorAll('input[type="radio"]');
-  const messageDiv = question.querySelector(".message");
-
-  radios.forEach((radio) => {
-    radio.addEventListener("change", function () {
-      messageDiv.textContent = feedback[qid].messages[this.value];
-      messageDiv.style.color =
-        this.value === feedback[qid].correct ? "green" : "red";
-    });
-  });
-});
+export function TimeComplexityQuiz() {
+    return (
+        <>
+            <PageLayout title="Time Complexity Quiz">
+                <Quiz qnas={timeComplexityQnas} />
+            </PageLayout>
+        </>
+    )
+}

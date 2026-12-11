@@ -8,7 +8,7 @@ import { BuiltInMethods } from "./pages/BuiltInMethods.jsx";
 import { ConstantTimeComplexity } from "./pages/ConstantTimeComplexity.jsx";
 import { LinearTimeComplexity } from "./pages/LinearTimeComplexity.jsx";
 import { QuadraticTimeComplexity } from './pages/QuadraticTimeComplexity.jsx';
-import { TimeComplexityQuiz } from './pages/time-complexity-quiz/TimeComplexityQuiz.jsx';
+import { TimeComplexityQuiz } from './pages/TimeComplexityQuiz.jsx';
 
 export default function App() {
     return (
