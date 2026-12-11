@@ -26,9 +26,9 @@ export function DesktopHeader() {
                         <Link to="quadratic-time-complexity" className="nav-item">
                             Quadratic Time Complexity
                         </Link>
-                        <a data-link="time-complexity-quiz" className="nav-item">
+                        <Link to="/time-complexity-quiz" className="nav-item">
                             Time Complexity Quiz
-                        </a>
+                        </Link>
                     </div>
                 </div>
                 <div className="dropdown" id="dropdown-algorithms">
