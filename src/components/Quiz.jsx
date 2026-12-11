@@ -1,11 +1,12 @@
 import { CodeBlock } from "./CodeBlock.jsx";
 import { useState } from "react";
+import styles from "./Quiz.module.css";
 
 function Answer({questionId, letter, answer, handleClick}) {
     return (
-        <>
+        <div>
             <input type="radio" name={questionId} value={letter} onChange={() => handleClick({questionId, letter})}/><label>{letter}. {answer}</label>
-        </>
+        </div>
     )
 }
 
@@ -17,17 +18,19 @@ function QnA({questionId, handleClick, details, selectedAnswer}) {
     const code = Object.hasOwn(details, 'code') ? details.code : "test"
     const correctAnswer = details.correct
     return (
-        <div className="question">
-            <p className="q-title">
+        <div className={styles.question}>
+            <p className={styles.qTitle}>
                 {questionNumber}. {question}
             </p>
             <CodeBlock>
             {code}
             </CodeBlock>
-            {Object.entries(answers).map(([letter, answer]) => (
-                <Answer key={`${questionId}-${letter}`} questionId={questionId} letter={letter} answer={answer} handleClick={handleClick} />
-            ))}
-        <div className="message" style={{
+            <div className={styles.quizAnswers}>
+                {Object.entries(answers).map(([letter, answer]) => (
+                    <Answer key={`${questionId}-${letter}`} questionId={questionId} letter={letter} answer={answer} handleClick={handleClick} />
+                ))}
+            </div>
+        <div className={styles.message} style={{
             color: selectedAnswer == correctAnswer ? 'green' : 'red'
             }}>{selectedAnswer !== null ? feedback[selectedAnswer] : ''}</div>
         </div>

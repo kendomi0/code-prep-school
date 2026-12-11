@@ -362,20 +362,6 @@ header {
   margin: 2em 0em;
 }
 
-.message {
-  margin-top: 10px;
-  font-weight: 600;
-  font-size: 19px;
-}
-
-.question {
-  padding-top: 25px;
-}
-
-.q-title {
-  font-weight: 600;
-}
-
 .emphasis {
   color: #ff7b72;
   font-weight: bold;
