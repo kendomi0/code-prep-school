@@ -6,7 +6,7 @@ export function LinearTimeComplexity() {
     return (
         <>
         <PageLayout title="Linear Time Complexity">
-            <p>Linear time complexity: <span class="inline-code"> O(n)</span>.</p>
+            <p>Linear time complexity: <span className="inline-code"> O(n)</span>.</p>
 
             <p>Let's take a look at an example of linear time complexity.</p>
 
@@ -31,8 +31,8 @@ export function LinearTimeComplexity() {
 
             <p>
                 We refer to the length of this input as
-                <span class="inline-code"> n</span>. Therefore, this code runs
-                <span class="inline-code"> O(n)</span> times, also known as a linear
+                <span className="inline-code"> n</span>. Therefore, this code runs
+                <span className="inline-code"> O(n)</span> times, also known as a linear
                 time complexity. The specific number doesn&rsquo;t matter because
                 it&rsquo;s a constant and, in codes where users can give their own
                 inputs, subject to change.
@@ -59,7 +59,7 @@ export function LinearTimeComplexity() {
                 However, that's incorrect. Using techniques like slicing is great
                 for readability, but they don't make time complexity faster. The
                 time complexity for slicing is still
-                <span class="inline-code"> O(n)</span>.
+                <span className="inline-code"> O(n)</span>.
             </p>
 
             <p>Let&rsquo;s look at another code.</p>
@@ -76,7 +76,7 @@ export function LinearTimeComplexity() {
 
             <p>
                 Right now, our time complexity is
-                <span class="inline-code"> O(n)</span>, because the for loop runs
+                <span className="inline-code"> O(n)</span>, because the for loop runs
                 through the length of the list nums.
             </p>
 
@@ -96,7 +96,7 @@ export function LinearTimeComplexity() {
 
             <p>
                 However, the time complexity is still
-                <span class="inline-code"> O(n)</span>.
+                <span className="inline-code"> O(n)</span>.
             </p>
 
             <p>
@@ -125,7 +125,7 @@ export function LinearTimeComplexity() {
                 but also not dense. Cramming everything into one line can become
                 dense if you&rsquo;re trying to do too many things at once.) But it
                 doesn&rsquo;t lower our time complexity. The time complexity here is
-                still <span class="inline-code">O(n)</span>.
+                still <span className="inline-code">O(n)</span>.
             </p>
 
             <p>
@@ -152,7 +152,7 @@ export function LinearTimeComplexity() {
 
             <p>
                 We simply add these, and our time complexity would be
-                <span class="inline-code"> O(n + m)</span>.
+                <span className="inline-code"> O(n + m)</span>.
             </p>
 
             <p>
@@ -193,7 +193,7 @@ export function LinearTimeComplexity() {
                 Therefore, if we refer to the number of characters in name as n, and
                 the number of characters in last_name as m, you would have to add
                 the time complexities. O(n) + O(m) =
-                <span class="inline-code"> O(n+m)</span>, which is a linear time
+                <span className="inline-code"> O(n+m)</span>, which is a linear time
                 complexity because it has an exponent of one.
             </p>
 
@@ -215,7 +215,7 @@ export function LinearTimeComplexity() {
                 the beginning or middle of the list, that means the other elements
                 have to shift position after the popped element is removed. This
                 would result in a linear time complexity of
-                <span class="inline-code"> O(n)</span>.
+                <span className="inline-code"> O(n)</span>.
             </p>
         </PageLayout>
         </>

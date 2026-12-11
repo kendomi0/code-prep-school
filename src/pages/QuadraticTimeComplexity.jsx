@@ -8,7 +8,7 @@ export function QuadraticTimeComplexity() {
             <PageLayout title="Quadratic Time Complexity">
                 <p>
                     Quadratic time complexity:
-                    <span class="inline-code"> O(n<sup>2</sup>)</span>.
+                    <span className="inline-code"> O(n<sup>2</sup>)</span>.
                 </p>
 
                 <p>
@@ -30,13 +30,13 @@ export function QuadraticTimeComplexity() {
                     Here, we have what's called a nested loop, a loop inside a loop. It
                     means the inner loop runs inside the outer loop, and when the inner
                     loop is finished for that iteration, it moves onto the next item in
-                    the outer loop. When <span class="inline-code"> x</span> in
-                    <span class="inline-code"> odd</span> is 1, every
-                    <span class="inline-code"> y</span> in
-                    <span class="inline-code"> even</span> is iterated through. When
-                    <span class="inline-code"> x</span> in odd is 2, every
-                    <span class="inline-code"> y</span> in
-                    <span class="inline-code"> even</span> is iterated through again, and
+                    the outer loop. When <span className="inline-code"> x</span> in
+                    <span className="inline-code"> odd</span> is 1, every
+                    <span className="inline-code"> y</span> in
+                    <span className="inline-code"> even</span> is iterated through. When
+                    <span className="inline-code"> x</span> in odd is 2, every
+                    <span className="inline-code"> y</span> in
+                    <span className="inline-code"> even</span> is iterated through again, and
                     so on and so forth.
                 </p>
 
@@ -99,16 +99,16 @@ export function QuadraticTimeComplexity() {
 
                 <p>
                     The code would actually start at the first index of
-                    <span class="inline-code"> first_names</span> and iterate through
-                    every item in <span class="inline-code"> last_names</span> until it
+                    <span className="inline-code"> first_names</span> and iterate through
+                    every item in <span className="inline-code"> last_names</span> until it
                     gets to the end, then move onto the second index of
-                    <span class="inline-code"> first_names</span>, then so on and so
+                    <span className="inline-code"> first_names</span>, then so on and so
                     forth.
                 </p>
 
                 <p>
                     So, after going through the first iteration (First index of
-                    <span class="inline-code"> first_names</span> iterating through every
+                    <span className="inline-code"> first_names</span> iterating through every
                     index in last_names), full_names would consist of:
                 </p>
 
@@ -119,7 +119,7 @@ export function QuadraticTimeComplexity() {
             </CodeBlock>
 
                 <p>
-                    And at the end, <span class="inline-code"> full_names</span> would
+                    And at the end, <span className="inline-code"> full_names</span> would
                     comprise:
                 </p>
 

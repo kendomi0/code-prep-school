@@ -6,7 +6,7 @@ export function ConstantTimeComplexity() {
         <>
         <PageLayout title="Constant Time Complexity">
             <p>
-            Constant time complexity: <span class="inline-code"> O(1)</span>.
+            Constant time complexity: <span className="inline-code"> O(1)</span>.
           </p>
 
           <p>
@@ -26,17 +26,17 @@ export function ConstantTimeComplexity() {
     </CodeBlock>
 
           <p>
-            Line 1 initializes the list <span class="inline-code"> food</span>.
+            Line 1 initializes the list <span className="inline-code"> food</span>.
             Simply initializing is always constant time.
           </p>
 
           <p>
             Line 2 accesses the first value (value at 0th index) of
-            <span class="inline-code"> food</span> and prints it.
+            <span className="inline-code"> food</span> and prints it.
           </p>
 
           <p>
-            This code has an <span class="inline-code"> O(1)</span> time
+            This code has an <span className="inline-code"> O(1)</span> time
             complexity, since no lines have to iterate through anything.
             Accessing an item at an index in an array is always done in constant
             time, as it&rsquo;s not doing any looping.
@@ -54,20 +54,20 @@ export function ConstantTimeComplexity() {
 
           <p>
             Line 1 initializes the list
-            <span class="inline-code"> flowers</span>.
+            <span className="inline-code"> flowers</span>.
           </p>
 
           <p>
             Line 2 adds &ldquo;violet&rdquo; to the end of the list
-            <span class="inline-code"> flowers</span>, so that
-            <span class="inline-code"> flowers</span> now would consist of
+            <span className="inline-code"> flowers</span>, so that
+            <span className="inline-code"> flowers</span> now would consist of
             [&ldquo;rose&rdquo;, &ldquo;daisy&rdquo;, &ldquo;sunflower&rdquo;,
             &ldquo;violet&rdquo;].
           </p>
 
           <p>
             This code&rsquo;s time complexity is
-            <span class="inline-code"> O(1)</span> because append() is a constant
+            <span className="inline-code"> O(1)</span> because append() is a constant
             time operation, performing the opposite operation as pop().
           </p>
 
@@ -82,7 +82,7 @@ export function ConstantTimeComplexity() {
         </CodeBlock>
 
           <p>
-            Line 1 initializes the list <span class="inline-code"> names</span>,
+            Line 1 initializes the list <span className="inline-code"> names</span>,
             which is constant time.
           </p>
 
@@ -92,8 +92,8 @@ export function ConstantTimeComplexity() {
           </p>
 
           <p>
-            This code also has a <span class="inline-code"> O(1)</span> time
-            complexity, since <span class="inline-code"> pop()</span>, without
+            This code also has a <span className="inline-code"> O(1)</span> time
+            complexity, since <span className="inline-code"> pop()</span>, without
             any argument, is a constant time operation that requires no
             iterating or repeating.
           </p>
@@ -106,7 +106,7 @@ export function ConstantTimeComplexity() {
           <p>
             In cases where pop() does have an argument that pops the element
             that is not the last in the list, the time complexity will increase
-            to <span class="inline-code"> O(n)</span> to account for having to
+            to <span className="inline-code"> O(n)</span> to account for having to
             shift the positions of the list&rsquo;s other elements. You can read
             a more thorough explanation of this on the
             {/* TODO: Update link once the Linear Time Complexity page has been added */}
@@ -129,7 +129,7 @@ export function ConstantTimeComplexity() {
 
           <p>
             also have a time complexity of
-            <span class="inline-code"> O(1)</span>, assuming the given numbers
+            <span className="inline-code"> O(1)</span>, assuming the given numbers
             are not so large that they exceed a machine's word size.
           </p>
         </PageLayout>
