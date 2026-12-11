@@ -1,4 +1,4 @@
-import { CodeBlock } from "./CodeBlock.jsx";
+import { CodeBlock } from "../CodeBlock.jsx";
 import { useState } from "react";
 import styles from "./Quiz.module.css";
 
