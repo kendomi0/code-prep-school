@@ -7,6 +7,7 @@ import { TimeComplexityBasics } from "./pages/time-complexity-basics/TimeComplex
 import { BuiltInMethods } from "./pages/BuiltInMethods.jsx";
 import { ConstantTimeComplexity } from "./pages/ConstantTimeComplexity.jsx";
 import { LinearTimeComplexity } from "./pages/LinearTimeComplexity.jsx";
+import { QuadraticTimeComplexity } from './pages/QuadraticTimeComplexity.jsx';
 
 export default function App() {
     return (
@@ -19,6 +20,7 @@ export default function App() {
                         <Route path="/built-in-methods" element={<BuiltInMethods />} />
                         <Route path="/constant-time-complexity" element={<ConstantTimeComplexity />} />
                         <Route path="/linear-time-complexity" element={<LinearTimeComplexity />} />
+                        <Route path="/quadratic-time-complexity" element={<QuadraticTimeComplexity />} />
                     </Routes>
                 <Footer />
             </Wrapper>

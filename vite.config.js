@@ -10,10 +10,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        quadraticTimeComplexity: resolve(
-          __dirname,
-          "./src/pages/quadratic-time-complexity.html",
-        ),
         timeComplexityQuiz: resolve(
           __dirname,
           "./src/pages/time-complexity-quiz/time-complexity-quiz.html",
