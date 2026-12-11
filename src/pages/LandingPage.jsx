@@ -39,7 +39,7 @@ export function LandingPage() {
                     </p>
                     </Link>
 
-                    <a className="landing-page-button" data-link="intro-to-algorithms">
+                    <Link to="intro-to-algorithms" className="landing-page-button">
                     <div className="landing-page-button-text">
                         <p className="landing-page-button-title">Algorithms</p>
                         <svg
@@ -63,7 +63,7 @@ export function LandingPage() {
                     <p className="landing-page-button-description">
                         Learn how sorting and searching works, line by line.
                     </p>
-                    </a>
+                    </Link>
                 </div>
                 </div>
             </main>

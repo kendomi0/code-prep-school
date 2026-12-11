@@ -37,9 +37,9 @@ export function DesktopHeader() {
                         <i className="fa-solid fa-caret-down"></i>
                     </div>
                     <div className="nav-links">
-                        <a data-link="intro-to-algorithms" className="nav-item">
+                        <Link to="/intro-to-algorithms" className="nav-item">
                             Intro to Algorithms
-                        </a>
+                        </Link>
                         <a data-link="insertion-sort" className="nav-item">
                             Insertion Sort
                         </a>

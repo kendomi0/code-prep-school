@@ -10,10 +10,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        introToAlgorithms: resolve(
-          __dirname,
-          "./src/pages/intro-to-algorithms/intro-to-algorithms.html",
-        ),
         insertionSort: resolve(
           __dirname,
           "./src/pages/insertion-sort/insertion-sort.html",
