@@ -10,10 +10,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        constantTimeComplexity: resolve(
-          __dirname,
-          "./src/pages/constant-time-complexity.html",
-        ),
         linearTimeComplexity: resolve(
           __dirname,
           "./src/pages/linear-time-complexity.html",

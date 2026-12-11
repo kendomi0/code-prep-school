@@ -1,31 +1,12 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Constant Time Complexity</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <script
-      src="https://kit.fontawesome.com/b3ffa80bf4.js"
-      crossorigin="anonymous"
-    ></script>
-    <script type="module" script src="../shared/basic-page-setup.js"></script>
-  </head>
-  <body>
-    <header id="app-header"></header>
-    <header id="mobile-header"></header>
-    <main>
-      <div class="content-container">
-        <div class="page-title">Constant Time Complexity</div>
+import { PageLayout } from "../components/PageLayout.jsx";
+import { CodeBlock } from "../components/CodeBlock.jsx";
 
-        <div class="page-body">
-          <p>
-            Constant time complexity: <span class="inline-code">O(1)</span>.
+export function ConstantTimeComplexity() {
+    return (
+        <>
+        <PageLayout title="Constant Time Complexity">
+            <p>
+            Constant time complexity: <span class="inline-code"> O(1)</span>.
           </p>
 
           <p>
@@ -37,25 +18,25 @@
 
           <p>Let&rsquo;s look at some examples of constant time complexity.</p>
 
-          <pre>
-                    <code>
+    <CodeBlock>
+    {`
     food = ["fries", "pizza", "burger"]
     print(food[0])
-                    </code>
-                </pre>
+    `}
+    </CodeBlock>
 
           <p>
-            Line 1 initializes the list <span class="inline-code">food</span>.
+            Line 1 initializes the list <span class="inline-code"> food</span>.
             Simply initializing is always constant time.
           </p>
 
           <p>
             Line 2 accesses the first value (value at 0th index) of
-            <span class="inline-code">food</span> and prints it.
+            <span class="inline-code"> food</span> and prints it.
           </p>
 
           <p>
-            This code has an <span class="inline-code">O(1)</span> time
+            This code has an <span class="inline-code"> O(1)</span> time
             complexity, since no lines have to iterate through anything.
             Accessing an item at an index in an array is always done in constant
             time, as it&rsquo;s not doing any looping.
@@ -63,43 +44,45 @@
 
           <p>Let&rsquo;s look at another example.</p>
 
-          <pre>
-                    <code>
+
+        <CodeBlock>
+            {`
     flowers = ["rose", "daisy", "sunflower"]
     flowers.append("violet")
-                    </code>
-                </pre>
+            `}
+        </CodeBlock>
 
           <p>
             Line 1 initializes the list
-            <span class="inline-code">flowers</span>.
+            <span class="inline-code"> flowers</span>.
           </p>
 
           <p>
             Line 2 adds &ldquo;violet&rdquo; to the end of the list
-            <span class="inline-code">flowers</span>, so that
-            <span class="inline-code">flowers</span> now would consist of
+            <span class="inline-code"> flowers</span>, so that
+            <span class="inline-code"> flowers</span> now would consist of
             [&ldquo;rose&rdquo;, &ldquo;daisy&rdquo;, &ldquo;sunflower&rdquo;,
             &ldquo;violet&rdquo;].
           </p>
 
           <p>
             This code&rsquo;s time complexity is
-            <span class="inline-code">O(1)</span> because append() is a constant
+            <span class="inline-code"> O(1)</span> because append() is a constant
             time operation, performing the opposite operation as pop().
           </p>
 
           <p>Let&rsquo;s look at an example that can get complex.</p>
 
-          <pre>
-                    <code>
+
+        <CodeBlock>
+            {`
     names = ["Anna", "Joe", "Will"]
     names.pop()
-                    </code>
-                </pre>
+            `}
+        </CodeBlock>
 
           <p>
-            Line 1 initializes the list <span class="inline-code">names</span>,
+            Line 1 initializes the list <span class="inline-code"> names</span>,
             which is constant time.
           </p>
 
@@ -109,8 +92,8 @@
           </p>
 
           <p>
-            This code also has a <span class="inline-code">O(1)</span> time
-            complexity, since <span class="inline-code">pop()</span>, without
+            This code also has a <span class="inline-code"> O(1)</span> time
+            complexity, since <span class="inline-code"> pop()</span>, without
             any argument, is a constant time operation that requires no
             iterating or repeating.
           </p>
@@ -123,11 +106,12 @@
           <p>
             In cases where pop() does have an argument that pops the element
             that is not the last in the list, the time complexity will increase
-            to <span class="inline-code">O(n)</span> to account for having to
+            to <span class="inline-code"> O(n)</span> to account for having to
             shift the positions of the list&rsquo;s other elements. You can read
             a more thorough explanation of this on the
-            <a data-link="linear-time-complexity">Linear Time Complexity</a>
-            page.
+            {/* TODO: Update link once the Linear Time Complexity page has been added */}
+            {' '}<a data-link="linear-time-complexity">Linear Time Complexity</a>
+            {' '}page.
           </p>
 
           <p>
@@ -135,22 +119,20 @@
             exponentials, such as
           </p>
 
-          <pre>
-                    <code>
+            <CodeBlock>
+                {`
     x = 2
     result = x * 2
     print(result)
-                    </code>
-                </pre>
+                `}
+            </CodeBlock>
 
           <p>
             also have a time complexity of
-            <span class="inline-code">O(1)</span>, assuming the given numbers
+            <span class="inline-code"> O(1)</span>, assuming the given numbers
             are not so large that they exceed a machine's word size.
           </p>
-        </div>
-      </div>
-    </main>
-    <footer>Github site by kendomi0</footer>
-  </body>
-</html>
+        </PageLayout>
+        </>
+    )
+}
