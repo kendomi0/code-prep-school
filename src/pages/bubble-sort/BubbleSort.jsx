@@ -1,8 +1,16 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
 import { CodeBlock } from "../../components/CodeBlock.jsx";
+import { BasedIndexCodeBlock, IndexSwitch } from "../../components/BasedIndexCodeBlock.jsx";
+import { useState } from "react";
 import "./bubble-sort.css";
 
 export function BubbleSort() {
+  const [index, setIndex] = useState(1);
+
+  function handleClick() {
+    setIndex((prevIndex) => (prevIndex === 1 ? 0 : 1))
+  }
+
   return (
       <PageLayout title="Bubble Sort">
             <p>
@@ -25,24 +33,28 @@ export function BubbleSort() {
               indexing instead, use the toggle.
             </p>
 
-            <div className="center-button">
-              <button id="indexing-toggle" className="one-based-btn">
-                Switch to <span id="index-base"> 0</span>-based indexing
-              </button>
-            </div>
+          <IndexSwitch index={index} handleClick={handleClick} />
 
-            <div id="one-based-index-code">
-            <CodeBlock>
-  {`
-  # Assume A is an array of numbers
-  n = length(A)
-  for i = 1 to n:
-      for j = 1 to n-i:
-          if A[j] > A[j+1]:
-              swap(A[j], A[j+1])
-  `}
-            </CodeBlock>
-            </div>
+          <BasedIndexCodeBlock index={index} zeroBasedCode=
+          {`
+    # Assume A is an array of numbers
+    n = length(A)
+    for i = 0 to n - 1:
+        for j = 0 to n - 1 - i:
+            if A[j] > A[j+1]:
+                swap(A[j], A[j+1])
+              `}
+            oneBasedCode={
+            `
+    # Assume A is an array of numbers
+    n = length(A)
+    for i = 1 to n:
+        for j = 1 to n-i:
+            if A[j] > A[j+1]:
+                swap(A[j], A[j+1])
+              `
+            }
+          />
 
             <p>
               The Python implementation of this, with 0-based indexing, would be:
