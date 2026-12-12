@@ -11,6 +11,7 @@ import { QuadraticTimeComplexity } from './pages/QuadraticTimeComplexity.jsx';
 import { TimeComplexityQuiz } from './pages/TimeComplexityQuiz.jsx';
 import { IntroToAlgorithms } from './pages/IntroToAlgorithms.jsx';
 import { InsertionSort } from './pages/InsertionSort.jsx';
+import { BubbleSort } from './pages/bubble-sort/BubbleSort.jsx';
 
 export default function App() {
     return (
@@ -27,6 +28,7 @@ export default function App() {
                         <Route path="/time-complexity-quiz" element={<TimeComplexityQuiz />} />
                         <Route path="/intro-to-algorithms" element={<IntroToAlgorithms />} />
                         <Route path="/insertion-sort" element={<InsertionSort/>} />
+                        <Route path="/bubble-sort" element={<BubbleSort />} />
                     </Routes>
                 <Footer />
             </Wrapper>

@@ -43,9 +43,9 @@ export function DesktopHeader() {
                         <Link to="/insertion-sort" className="nav-item">
                             Insertion Sort
                         </Link>
-                        <a data-link="bubble-sort" className="nav-item">
+                        <Link to="bubble-sort" className="nav-item">
                             Bubble Sort
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </nav>
