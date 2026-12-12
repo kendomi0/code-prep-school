@@ -10,6 +10,7 @@ import { LinearTimeComplexity } from "./pages/LinearTimeComplexity.jsx";
 import { QuadraticTimeComplexity } from './pages/QuadraticTimeComplexity.jsx';
 import { TimeComplexityQuiz } from './pages/TimeComplexityQuiz.jsx';
 import { IntroToAlgorithms } from './pages/IntroToAlgorithms.jsx';
+import { InsertionSort } from './pages/InsertionSort.jsx';
 
 export default function App() {
     return (
@@ -25,6 +26,7 @@ export default function App() {
                         <Route path="/quadratic-time-complexity" element={<QuadraticTimeComplexity />} />
                         <Route path="/time-complexity-quiz" element={<TimeComplexityQuiz />} />
                         <Route path="/intro-to-algorithms" element={<IntroToAlgorithms />} />
+                        <Route path="/insertion-sort" element={<InsertionSort/>} />
                     </Routes>
                 <Footer />
             </Wrapper>

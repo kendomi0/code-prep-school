@@ -40,9 +40,9 @@ export function DesktopHeader() {
                         <Link to="/intro-to-algorithms" className="nav-item">
                             Intro to Algorithms
                         </Link>
-                        <a data-link="insertion-sort" className="nav-item">
+                        <Link to="/insertion-sort" className="nav-item">
                             Insertion Sort
-                        </a>
+                        </Link>
                         <a data-link="bubble-sort" className="nav-item">
                             Bubble Sort
                         </a>
