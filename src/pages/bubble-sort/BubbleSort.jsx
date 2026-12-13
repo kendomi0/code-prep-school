@@ -1,6 +1,6 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
 import { CodeBlock } from "../../components/CodeBlock.jsx";
-import { BasedIndexCodeBlock, IndexSwitch } from "../../components/BasedIndexCodeBlock.jsx";
+import { BasedIndexCodeBlock, IndexSwitch } from "../../components/BasedIndexCodeBlock/BasedIndexCodeBlock.jsx";
 import { useState } from "react";
 import "./bubble-sort.css";
 

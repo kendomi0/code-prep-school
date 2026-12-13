@@ -1,4 +1,4 @@
-import { CodeBlock } from "./CodeBlock";
+import { CodeBlock } from "../CodeBlock.jsx";
 import styles from "./BasedIndexCodeBlock.module.css";
 
 export function IndexSwitch({index, handleClick}) {
