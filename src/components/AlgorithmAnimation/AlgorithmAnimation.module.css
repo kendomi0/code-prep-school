@@ -69,10 +69,6 @@
   border: 2px solid #432377;
 }
 
-.nonPlayBtns {
-  display: none;
-}
-
 .completeBtn {
   cursor: default !important;
 }

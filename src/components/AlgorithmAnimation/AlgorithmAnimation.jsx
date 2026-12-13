@@ -1,34 +1,50 @@
 import styles from "./AlgorithmAnimation.module.css";
+import { useState } from "react";
 
 export function Arrow() {
   return (
-    <i class="fa-solid fa-arrow-left"></i>
+    <i className="fa-solid fa-arrow-left"></i>
   )
 }
 
 export function AlgorithmAnimation({pseudocode, variableChanges}) {
+    const [state, setState] = useState("inactive");
+
+    const isInactive = state == "inactive";
+
+    const isPlaying = state == "playing";
+
+    const isPaused = state == "paused";
+
+    const isResumed = state == "resumed";
+
+    const isCompleted = state == "completed";
+
+    function handleClick(givenState) {
+        setState(givenState);
+    }
+    
     return (
         <div className="animation-container">
             <input
             className={`${styles.numberListInput} animation-input`}
             type="text"
-            placeholder="Enter list of 2-10 numbers"
             />
 
             <div className={styles.animationBtnSection}>
-                <button className={`${styles.animationBtns}`}>
+                <button onClick={() => handleClick("playing")} className={`${styles.animationBtns} ${isInactive ? '': 'hidden'}`}>
                     <i className="fa-solid fa-play"></i> Play
                 </button>
-                <button className={`${styles.completeBtn} ${styles.animationBtns} ${styles.nonPlayBtns}`}>
+                <button className={`${styles.completeBtn} ${styles.animationBtns} ${isCompleted ? '' : 'hidden'}`}>
                     Complete!
                 </button>
-                <button className={`${styles.animationBtns} ${styles.nonPlayBtns}`}>
+                <button onClick={() => handleClick("paused")} className={`${styles.animationBtns} ${isResumed || isPlaying ? '' : 'hidden'}`}>
                     <i className="fa-solid fa-pause"></i> Pause
                 </button>
-                <button className={`${styles.animationBtns} ${styles.nonPlayBtns}`}>
+                <button onClick={() => handleClick("resumed")} className={`${styles.animationBtns} ${isPaused ? '': 'hidden'}`}>
                     <i className="fa-solid fa-eject"></i> Resume
                 </button>
-                <button className={`${styles.animationBtns} ${styles.nonPlayBtns}`}>
+                <button onClick={() => handleClick("inactive")} className={`${styles.animationBtns} ${!isInactive ? '': 'hidden'}`}>
                     <i className="fa-solid fa-stop"></i> Reset
                 </button>
             </div>

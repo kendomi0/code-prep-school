@@ -437,6 +437,10 @@ math {
   display: none;
 }
 
+.hidden {
+  display:none;
+}
+
 @media (max-width: 1024px) {
   #mobile-header {
     display: flex;
