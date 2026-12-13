@@ -1,9 +1,10 @@
 import { CodeBlock } from "./CodeBlock";
+import styles from "./BasedIndexCodeBlock.module.css";
 
 export function IndexSwitch({index, handleClick}) {
     return (
         <div className="center-button">
-            <button id="indexing-toggle" className={`${index == 1 ? 'one-based-btn' : 'zero-based-btn'}`}onClick={handleClick}>
+            <button className={`${styles.indexingToggle} ${index == 1 ? styles.oneBasedBtn : styles.zeroBasedBtn}`}onClick={handleClick}>
                 Switch to { index == 1 ? 0 : 1 }-based indexing
             </button>
         </div>

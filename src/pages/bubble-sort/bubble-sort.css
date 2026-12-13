@@ -1,19 +1,5 @@
-#indexing-toggle {
-  width: inherit;
-  padding: 12px;
-  border-radius: 25px;
-}
-
 .current-arr {
   color: #79c0ff;
-}
-
-.zero-based-btn {
-  background-color: #b6332a;
-}
-
-.one-based-btn {
-  background-color: #0860b3;
 }
 
 #code-animation {

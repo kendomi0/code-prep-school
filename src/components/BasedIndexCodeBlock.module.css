@@ -1,0 +1,14 @@
+.zeroBasedBtn {
+  background-color: #b6332a;
+}
+
+.oneBasedBtn {
+  background-color: #0860b3;
+}
+
+.indexingToggle {
+  width: inherit;
+  padding: 12px;
+  margin-bottom:2rem;
+  border-radius: 25px;
+}
