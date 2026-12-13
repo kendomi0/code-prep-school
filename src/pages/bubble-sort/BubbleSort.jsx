@@ -9,7 +9,7 @@ function Pseudocode() {
   return (
     <>
       <p>
-        A = <span class="given-arr"></span>
+        A = <span className="given-arr"></span>
         <Arrow />
       </p>
       <p>
@@ -17,27 +17,27 @@ function Pseudocode() {
         <Arrow />
       </p>
       <p>
-        <span class="code-keyword">for</span> i =
-        <span class="num">1</span> to n:
+        <span className="code-keyword">for</span> i =
+        <span className="num">1</span> to n:
         <Arrow />
       </p>
 
-      <p class="indent-one">
-        <span class="code-keyword">for</span> j =
-        <span class="num">1</span> to n-i:
+      <p className="indent-one">
+        <span className="code-keyword">for</span> j =
+        <span className="num">1</span> to n-i:
         <Arrow />
       </p>
 
-      <p class="indent-two">
-        <span class="code-keyword">if</span> A[j] &#62; A[j+<span
-          class="num"
+      <p className="indent-two">
+        <span className="code-keyword">if</span> A[j] &#62; A[j+<span
+          className="num"
           >1</span
         >]:
         <Arrow />
       </p>
 
-      <p class="indent-three">
-        swap(A[j], A[j+<span class="num">1</span>])
+      <p className="indent-three">
+        swap(A[j], A[j+<span className="num">1</span>])
         <Arrow />
       </p>
     </>
@@ -47,15 +47,15 @@ function Pseudocode() {
 function VariableChanges() {
   return (
     <>
-      <p>n = <span class="n-value num"> </span></p>
-      <p>i = <span class="i-value num lines">&nbsp;</span>  # <span class="outer-loop-iteration loop-time lines">&nbsp;</span> iteration of outer loop </p>
-      <p>j = <span class="j-value-1 num lines">&nbsp;</span>  # <span class="inner-loop-iteration loop-time lines">&nbsp;</span> iteration of inner loop </p>
-      <p>n - i = <span class="n-minus-i num lines"></span></p>
-      <p>A[j] = A[<span class="j-value-2 num lines index">&nbsp;</span>] = <span class="a-j-value num lines"></span></p>
-      <p>A[j + 1] = A[<span class="j-plus-one num lines index">&nbsp;</span>] = <span class="a-j-plus-one num lines"></span></p>
-      <p>Is A[j] &#62; A[j+1]: <span class="is-greater-than lines boolean"></span></p>
-      <p>Swap: <span class="do-swap lines boolean"></span></p>
-      <p>A = <span class="current-arr"></span></p>
+      <p>n = <span className="n-value num"> </span></p>
+      <p>i = <span className="i-value num lines">&nbsp;</span>  # <span className="outer-loop-iteration loop-time lines">&nbsp;</span> iteration of outer loop </p>
+      <p>j = <span className="j-value-1 num lines">&nbsp;</span>  # <span className="inner-loop-iteration loop-time lines">&nbsp;</span> iteration of inner loop </p>
+      <p>n - i = <span className="n-minus-i num lines"></span></p>
+      <p>A[j] = A[<span className="j-value-2 num lines index">&nbsp;</span>] = <span className="a-j-value num lines"></span></p>
+      <p>A[j + 1] = A[<span className="j-plus-one num lines index">&nbsp;</span>] = <span className="a-j-plus-one num lines"></span></p>
+      <p>Is A[j] &#62; A[j+1]: <span className="is-greater-than lines boolean"></span></p>
+      <p>Swap: <span className="do-swap lines boolean"></span></p>
+      <p>A = <span className="current-arr"></span></p>
     </>
   )
 }
