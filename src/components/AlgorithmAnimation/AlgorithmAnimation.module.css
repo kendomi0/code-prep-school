@@ -126,10 +126,6 @@
   min-width: 55px;
 }
 
-.hiddenResponsive {
-  display: none !important;
-}
-
 @media (max-width: 400px) {
   .animationBtns {
     font-size: 1em;
@@ -173,11 +169,6 @@
     align-items: center;
     margin-bottom: 1rem;
     gap: 1rem;
-  }
-
-  .hiddenResponsive {
-    display: none !important;
-    visibility: visible;
   }
 
   .animationBtnSection {
