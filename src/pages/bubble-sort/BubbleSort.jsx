@@ -1,8 +1,64 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
 import { CodeBlock } from "../../components/CodeBlock.jsx";
 import { BasedIndexCodeBlock, IndexSwitch } from "../../components/BasedIndexCodeBlock/BasedIndexCodeBlock.jsx";
+import { AlgorithmAnimation, Arrow } from "../../components/AlgorithmAnimation/AlgorithmAnimation.jsx";
 import { useState } from "react";
 import "./bubble-sort.css";
+
+function Pseudocode() {
+  return (
+    <>
+      <p>
+        A = <span class="given-arr"></span>
+        <Arrow />
+      </p>
+      <p>
+        n = length(A)
+        <Arrow />
+      </p>
+      <p>
+        <span class="code-keyword">for</span> i =
+        <span class="num">1</span> to n:
+        <Arrow />
+      </p>
+
+      <p class="indent-one">
+        <span class="code-keyword">for</span> j =
+        <span class="num">1</span> to n-i:
+        <Arrow />
+      </p>
+
+      <p class="indent-two">
+        <span class="code-keyword">if</span> A[j] &#62; A[j+<span
+          class="num"
+          >1</span
+        >]:
+        <Arrow />
+      </p>
+
+      <p class="indent-three">
+        swap(A[j], A[j+<span class="num">1</span>])
+        <Arrow />
+      </p>
+    </>
+  )
+}
+
+function VariableChanges() {
+  return (
+    <>
+      <p>n = <span class="n-value num"> </span></p>
+      <p>i = <span class="i-value num lines">&nbsp;</span>  # <span class="outer-loop-iteration loop-time lines">&nbsp;</span> iteration of outer loop </p>
+      <p>j = <span class="j-value-1 num lines">&nbsp;</span>  # <span class="inner-loop-iteration loop-time lines">&nbsp;</span> iteration of inner loop </p>
+      <p>n - i = <span class="n-minus-i num lines"></span></p>
+      <p>A[j] = A[<span class="j-value-2 num lines index">&nbsp;</span>] = <span class="a-j-value num lines"></span></p>
+      <p>A[j + 1] = A[<span class="j-plus-one num lines index">&nbsp;</span>] = <span class="a-j-plus-one num lines"></span></p>
+      <p>Is A[j] &#62; A[j+1]: <span class="is-greater-than lines boolean"></span></p>
+      <p>Swap: <span class="do-swap lines boolean"></span></p>
+      <p>A = <span class="current-arr"></span></p>
+    </>
+  )
+}
 
 export function BubbleSort() {
   const [index, setIndex] = useState(1);
@@ -176,106 +232,7 @@ export function BubbleSort() {
               list, step-by-step.
             </p>
 
-            <div className="animation-container">
-              <input
-                id="number-list-input"
-                className="animation-input"
-                type="text"
-                placeholder="Enter list of 2-10 numbers"
-              />
-
-              <div id="animation-btn-section">
-                <button className="play-btn animation-btns">
-                  <i className="fa-solid fa-play"></i> Play
-                </button>
-                <button className="complete-btn animation-btns non-play-btns">
-                  Complete!
-                </button>
-                <button className="pause-btn animation-btns non-play-btns">
-                  <i className="fa-solid fa-pause"></i> Pause
-                </button>
-                <button className="resume-btn animation-btns non-play-btns">
-                  <i className="fa-solid fa-eject"></i> Resume
-                </button>
-                <button className="reset-btn animation-btns non-play-btns">
-                  <i className="fa-solid fa-stop"></i> Reset
-                </button>
-              </div>
-
-              <p className="invalid-list-msg invalid-input-msg">&nbsp;</p>
-
-              <div className="speed-btn-section hidden-responsive">
-                <p id="speed-text">
-                  <span className="select-or-change">Select</span> speed:
-                </p>
-                <div className="speed-btn-container">
-                  <button className="slow-btn speed-btns inactive">Slow</button>
-                  <button className="medium-btn speed-btns inactive">Medium</button>
-                  <button className="fast-btn speed-btns inactive">Fast</button>
-                  <button className="fastest-btn speed-btns inactive">Fastest</button>
-                </div>
-              </div>
-
-              <div id="code-animation">
-                <div id="pseudocode-animate" className="manual-code-block">
-                  <p>
-                    A = <span className="given-arr"></span>
-                    <span className="arrow-1 arrows">
-                      <i className="fa-solid fa-arrow-left"></i>
-                    </span>
-                  </p>
-                  <p>
-                    n = length(A)
-                    <span className="arrow-2 arrows">
-                      <i className="fa-solid fa-arrow-left"></i>
-                    </span>
-                  </p>
-                  <p>
-                    <span className="code-keyword">for</span> i =
-                    <span className="num">1</span> to n:
-                    <span className="arrow-3 arrows">
-                      <i className="fa-solid fa-arrow-left"></i>
-                    </span>
-                  </p>
-
-                  <p className="indent-one">
-                    <span className="code-keyword">for</span> j =
-                    <span className="num">1</span> to n-i:
-                    <span className="arrow-4 arrows">
-                      <i className="fa-solid fa-arrow-left"></i>
-                    </span>
-                  </p>
-
-                  <p className="indent-two">
-                    <span className="code-keyword">if</span> A[j] &#62; A[j+<span
-                      className="num"
-                      >1</span
-                    >]:
-                    <span className="arrow-5 arrows">
-                      <i className="fa-solid fa-arrow-left"></i>
-                    </span>
-                  </p>
-
-                  <p className="indent-three">
-                    swap(A[j], A[j+<span className="num">1</span>])
-                    <span className="arrow-6 arrows">
-                      <i className="fa-solid fa-arrow-left"></i>
-                    </span>
-                  </p>
-                </div>
-                <div id="variable-changes" className="manual-code-block">
-                    <p>n = <span className="n-value num"> </span></p>
-                    <p>i = <span className="i-value num lines">&nbsp;</span>  # <span className="outer-loop-iteration loop-time lines">&nbsp;</span> iteration of outer loop </p>
-                    <p>j = <span className="j-value-1 num lines">&nbsp;</span>  # <span className="inner-loop-iteration loop-time lines">&nbsp;</span> iteration of inner loop </p>
-                    <p>n - i = <span className="n-minus-i num lines"></span></p>
-                    <p>A[j] = A[<span className="j-value-2 num lines index">&nbsp;</span>] = <span className="a-j-value num lines"></span></p>
-                    <p>A[j + 1] = A[<span className="j-plus-one num lines index">&nbsp;</span>] = <span className="a-j-plus-one num lines"></span></p>
-                    <p>Is A[j] &#62; A[j+1]: <span className="is-greater-than lines boolean"></span></p>
-                    <p>Swap: <span className="do-swap lines boolean"></span></p>
-                    <p>A = <span className="current-arr"></span></p>
-                    </div>
-              </div>
-            </div>
+            <AlgorithmAnimation pseudocode={<Pseudocode />} variableChanges={<VariableChanges />} />
 
             <p>
               Now, let's discuss bubble sort's
