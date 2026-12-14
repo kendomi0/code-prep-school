@@ -1,5 +1,5 @@
 import styles from "./AlgorithmAnimation.module.css";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { capitalize } from "../utils.js";
 
 const speeds = ["slow", "medium", "fast", "fastest"]
@@ -10,21 +10,44 @@ export function Arrow() {
   )
 }
 
-export function AlgorithmAnimation({pseudocode, variableChanges}) {
-    const [state, setState] = useState("inactive");
+const errorMessages = {
+    invalidLength: "Enter between 2 and 10 numbers",
+    invalidChar: "Enter only numbers and commas",
+};
 
+function parseInput(input) {
+    if (!input)
+        return errorMessages["invalidLength"] ?? "";
+
+    if (input.length > 0 && !/^[0-9,]+$/.test(input)) {
+        console.log("invalid char")
+        return errorMessages["invalidChar"] ?? "";
+    }
+
+    const splitInput = input.split(",");
+    const inputArr = splitInput.filter((element) => element.length > 0);
+
+    if (inputArr.length < 2 || inputArr.length > 10) {
+        console.log("invalid length");
+      return errorMessages["invalidLength"] ?? "";
+    }
+
+    return inputArr.map((num) => Number(num));
+}
+
+
+export function AlgorithmAnimation({pseudocode, variableChanges}) {
+    const refElement = useRef();
+    const [state, setState] = useState("inactive");
     const [speed, setSpeed] = useState(null);
+    const [isValid, setValid] = useState(false);
+    const [input, setInput] = useState(null);
 
     const isInactive = state == "inactive";
-
     const isReady = state == "ready";
-
     const isPlaying = state == "playing";
-
     const isPaused = state == "paused";
-
     const isResumed = state == "resumed";
-
     const isCompleted = state == "completed";
 
     function handleStateButtonClick(givenState) {
@@ -38,16 +61,24 @@ export function AlgorithmAnimation({pseudocode, variableChanges}) {
         }
     }
 
+    function handleChange(e) {
+        const result = parseInput(e.currentTarget.value)
+        setValid((Array.isArray(result)))
+        setInput(e.currentTarget.value)
+    }
+
     return (
         <div className="animation-container">
             <input
             className={`${styles.numberListInput} animation-input`}
             type="text"
+            ref={refElement}
+            onChange={handleChange}
             />
 
             <div className={styles.animationBtnSection}>
-                <button onClick={() => handleStateButtonClick("ready")} className={`${styles.animationBtns} ${isInactive || isReady ? '': 'hidden'}`}>
-                    <i className="fa-solid fa-play"></i> Play
+                <button onClick={() => handleStateButtonClick("ready")} className={`${styles.animationBtns} ${isInactive || isReady ? '': 'hidden'} ${isValid ? '' : 'inactive'}`} disabled={!isValid} style={{cursor: isValid ? 'pointer' : 'not-allowed'}}>
+                    { isValid ? <span><i className="fa-solid fa-play"></i> Play</span> : parseInput(input) }
                 </button>
                 <button className={`${styles.completeBtn} ${styles.animationBtns} ${isCompleted ? '' : 'hidden'}`}>
                     Complete!
