@@ -1,5 +1,8 @@
 import styles from "./AlgorithmAnimation.module.css";
 import { useState } from "react";
+import { capitalize } from "../utils.js";
+
+const speeds = ["slow", "medium", "fast", "fastest"]
 
 export function Arrow() {
   return (
@@ -67,10 +70,9 @@ export function AlgorithmAnimation({pseudocode, variableChanges}) {
                     {isReady ? 'Select': 'Change'} speed:
                 </p>
                 <div className={styles.speedBtnContainer}>
-                    <button onClick={() => handleSpeedButtonClick("slow")} className={`${styles.slowBtn} ${styles.speedBtns} ${speed == 'slow' ? '': 'inactive'}`} disabled={speed == 'slow'}>Slow</button>
-                    <button onClick={() => handleSpeedButtonClick("medium")} className={`${styles.mediumBtn} ${styles.speedBtns} ${speed == 'medium' ? '': 'inactive'}`} disabled={speed == 'medium'}>Medium</button>
-                    <button onClick={() => handleSpeedButtonClick("fast")} className={`${styles.fastBtn} ${styles.speedBtns} ${speed == 'fast' ? '': 'inactive'}`} disabled={speed == 'fast'}>Fast</button>
-                    <button onClick={() => handleSpeedButtonClick("fastest")} className={`${styles.fastestBtn} ${styles.speedBtns} ${speed == 'fastest' ? '': 'inactive'}`} disabled={speed == 'fastest'}>Fastest</button>
+                    {speeds.map((s) => (
+                        <button key={s} onClick={() => handleSpeedButtonClick(s)} className={`${styles[`${s}Btn`]} ${styles.speedBtns} ${speed == s ? '': 'inactive'}`} disabled={speed == s}>{capitalize(s)}</button>
+                    ))}
                 </div>
             </div>
 
