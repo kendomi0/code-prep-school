@@ -20,7 +20,6 @@ function parseInput(input) {
         return errorMessages["invalidLength"] ?? "";
 
     if (input.length > 0 && !/^[0-9,]+$/.test(input)) {
-        console.log("invalid char")
         return errorMessages["invalidChar"] ?? "";
     }
 
@@ -28,7 +27,6 @@ function parseInput(input) {
     const inputArr = splitInput.filter((element) => element.length > 0);
 
     if (inputArr.length < 2 || inputArr.length > 10) {
-        console.log("invalid length");
       return errorMessages["invalidLength"] ?? "";
     }
 
