@@ -11,7 +11,7 @@ function Pseudocode({givenArray}) {
   return (
     <CodeBlock width="480px" height="480px" lineHeight="3.2">
   {`
-  A = ${givenArray}
+  A = ${givenArray != null ? givenArray: ''}
   n = length(A)
   for i = 1 to n:
     for j = 1 to n - i:

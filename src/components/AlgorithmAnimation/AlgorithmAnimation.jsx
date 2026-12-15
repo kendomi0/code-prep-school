@@ -40,6 +40,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps})
     const [speed, setSpeed] = useState(null);
     const [isValid, setValid] = useState(false);
     const [input, setInput] = useState(null);
+    const [givenArray, setGivenArray] = useState(null);
 
     const isInactive = state == "inactive";
     const isReady = state == "ready";
@@ -56,14 +57,16 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps})
         setSpeed(speed);
         if (isReady) {
             setState("playing");
-            generateSteps(input);
+            setGivenArray(parseInput(input))
+            generateSteps(parseInput(input));
         }
     }
 
     function handleChange(e) {
-        const result = parseInput(e.currentTarget.value)
+        const inputValue = e.currentTarget.value
+        const result = parseInput(inputValue)
         setValid((Array.isArray(result)))
-        setInput(e.currentTarget.value)
+        setInput(inputValue)
     }
 
     return (
@@ -107,7 +110,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps})
             </div>
 
             <div className={styles.codeAnimation}>
-                    {pseudocode(input)}
+                    {pseudocode(givenArray)}
                     {variableChanges}
             </div>
         </div>
