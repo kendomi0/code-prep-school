@@ -60,6 +60,11 @@ function VariableChanges() {
   )
 }
 
+function generateSteps(input) {
+  console.log(`Steps generated with input ${input}`);
+}
+
+
 export function BubbleSort() {
   const [index, setIndex] = useState(1);
 
@@ -232,7 +237,7 @@ export function BubbleSort() {
               list, step-by-step.
             </p>
 
-            <AlgorithmAnimation pseudocode={<Pseudocode />} variableChanges={<VariableChanges />} />
+            <AlgorithmAnimation pseudocode={<Pseudocode />} variableChanges={<VariableChanges />} generateSteps={generateSteps}/>
 
             <p>
               Now, let's discuss bubble sort's

@@ -36,7 +36,7 @@ function parseInput(input) {
 }
 
 
-export function AlgorithmAnimation({pseudocode, variableChanges}) {
+export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps}) {
     const refElement = useRef();
     const [state, setState] = useState("inactive");
     const [speed, setSpeed] = useState(null);
@@ -58,6 +58,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges}) {
         setSpeed(speed);
         if (isReady) {
             setState("playing");
+            generateSteps(input);
         }
     }
 
