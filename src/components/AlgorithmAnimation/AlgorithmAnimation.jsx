@@ -107,12 +107,8 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps})
             </div>
 
             <div className={styles.codeAnimation}>
-                <div className={`${styles.pseudocodeAnimate} ${styles.manualCodeBlock}`}>
-                    {pseudocode}
-                </div>
-                <div className={`${styles.variableChanges} ${styles.manualCodeBlock}`}>
+                    {pseudocode(input)}
                     {variableChanges}
-                </div>
             </div>
         </div>
     )

@@ -2,63 +2,44 @@ import { PageLayout } from "../../components/PageLayout.jsx";
 import { CodeBlock } from "../../components/CodeBlock.jsx";
 import { BasedIndexCodeBlock, IndexSwitch } from "../../components/BasedIndexCodeBlock/BasedIndexCodeBlock.jsx";
 import { AlgorithmAnimation, Arrow } from "../../components/AlgorithmAnimation/AlgorithmAnimation.jsx";
+import { convertBoolean } from "../../components/utils.js";
 import { useState } from "react";
 import "./bubble-sort.css";
 
-function Pseudocode() {
+
+function Pseudocode({givenArray}) {
   return (
-    <>
-      <p>
-        A = <span className="given-arr"></span>
-        <Arrow />
-      </p>
-      <p>
-        n = length(A)
-        <Arrow />
-      </p>
-      <p>
-        <span className="code-keyword">for</span> i =
-        <span className="num">1</span> to n:
-        <Arrow />
-      </p>
-
-      <p className="indent-one">
-        <span className="code-keyword">for</span> j =
-        <span className="num">1</span> to n-i:
-        <Arrow />
-      </p>
-
-      <p className="indent-two">
-        <span className="code-keyword">if</span> A[j] &#62; A[j+<span
-          className="num"
-          >1</span
-        >]:
-        <Arrow />
-      </p>
-
-      <p className="indent-three">
-        swap(A[j], A[j+<span className="num">1</span>])
-        <Arrow />
-      </p>
-    </>
+    <CodeBlock width="480px" height="480px" lineHeight="3.2">
+  {`
+  A = ${givenArray}
+  n = length(A)
+  for i = 1 to n:
+    for j = 1 to n - i:
+      if A[j] > A[j+1]:
+        swap(A[j], A[j+1])
+  `}
+    </CodeBlock>
   )
 }
 
-function VariableChanges() {
+function VariableChanges({n, i, j, currentArray}) {
   return (
-    <>
-      <p>n = <span className="n-value num"> </span></p>
-      <p>i = <span className="i-value num lines">&nbsp;</span>  # <span className="outer-loop-iteration loop-time lines">&nbsp;</span> iteration of outer loop </p>
-      <p>j = <span className="j-value-1 num lines">&nbsp;</span>  # <span className="inner-loop-iteration loop-time lines">&nbsp;</span> iteration of inner loop </p>
-      <p>n - i = <span className="n-minus-i num lines"></span></p>
-      <p>A[j] = A[<span className="j-value-2 num lines index">&nbsp;</span>] = <span className="a-j-value num lines"></span></p>
-      <p>A[j + 1] = A[<span className="j-plus-one num lines index">&nbsp;</span>] = <span className="a-j-plus-one num lines"></span></p>
-      <p>Is A[j] &#62; A[j+1]: <span className="is-greater-than lines boolean"></span></p>
-      <p>Swap: <span className="do-swap lines boolean"></span></p>
-      <p>A = <span className="current-arr"></span></p>
-    </>
+    <CodeBlock width="480px" height="480px" lineHeight="2.2">
+  {`
+  n = ${n && n}
+  i = ${i && i}
+  j = ${j && j}
+  n - i = ${n && n + 1}
+  A[j] = A[${j}] = ${j && currentArray[j]}
+  A[j + 1] = A[${j+1}] = ${j && currentArray[j+1]}
+  Is A[j] > A[j+1] = ${j && convertBoolean(currentArray[j] > currentArray[j+1])}
+  Swap: ${(j && currentArray[j] > currentArray[j+1])}
+  A = ${currentArray && currentArray}
+  `}
+    </CodeBlock>
   )
 }
+
 
 function generateSteps(input) {
   console.log(`Steps generated with input ${input}`);
@@ -66,6 +47,10 @@ function generateSteps(input) {
 
 
 export function BubbleSort() {
+  const [n, setN] = useState(null);
+  const [j, setJ] = useState(null);
+  const [i, setI] = useState(null);
+  const [currentArray, setCurrentArray] = useState(null);
   const [index, setIndex] = useState(1);
 
   function handleClick() {
@@ -237,7 +222,7 @@ export function BubbleSort() {
               list, step-by-step.
             </p>
 
-            <AlgorithmAnimation pseudocode={<Pseudocode />} variableChanges={<VariableChanges />} generateSteps={generateSteps}/>
+            <AlgorithmAnimation pseudocode={(givenArray) => <Pseudocode givenArray={givenArray} />} variableChanges={<VariableChanges n={n} i={i} j={j} currentArray={currentArray}/>} generateSteps={generateSteps}/>
 
             <p>
               Now, let's discuss bubble sort's
