@@ -46,7 +46,13 @@ export function addGroupedSteps(steps, fnArr) {
 export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, clear}) {
     const refElement = useRef();
     const [state, setState] = useState("inactive");
+
     const [speed, setSpeed] = useState(null);
+    const speedRef = useRef();
+    speedRef.current = speed;
+
+    const stateRef = useRef();
+
     const [isValid, setValid] = useState(false);
     const [input, setInput] = useState(null);
     const [givenArray, setGivenArray] = useState(null);
@@ -59,29 +65,34 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
     const isResumed = state == "resumed";
     const isCompleted = state == "completed";
 
+    
     useEffect(() => {
-        if (speed === null) return;
-        runInSteps(speed)
-     }, [speed])
+        if (steps.length > 0) {
+            runInSteps()
+        }
+     }, [steps])
+    
 
     const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
-    const runInSteps = async (givenSpeed) => {
+    const runInSteps = async () => {
         let aSteps = await steps;
         for (const [index, step] of aSteps.entries()) {
-        if (step == undefined) {
-            continue;
-        }
-        if (isPaused) {
-            break;
-        }
-        if (Array.isArray(step)) {
-            step.forEach(({ fn, args }) => fn(...args));
-        } else {
-            step.fn(...step.args);
-        }
-        await delay(speeds[givenSpeed]);
-        aSteps[index] = undefined;
+            const currentSpeed = speedRef.current
+            console.log(step)
+            if (step == undefined) {
+                continue;
+            }
+            if (isPaused) {
+                break;
+            }
+            if (Array.isArray(step)) {
+                step.forEach(({ fn, args }) => fn(...args));
+            } else {
+                step.fn(...step.args);
+            }
+            await delay(speeds[currentSpeed]);
+            aSteps[index] = undefined;
         }
     } 
 
@@ -150,6 +161,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
                         <button key={s} onClick={() => handleSpeedButtonClick(s)} className={`${styles[`${s}Btn`]} ${styles.speedBtns} ${speed == s ? '': 'inactive'}`} disabled={speed == s}>{capitalize(s)}</button>
                     ))}
                 </div>
+                <div ref={speedRef}></div>
             </div>
 
             <div className={styles.codeAnimation}>
