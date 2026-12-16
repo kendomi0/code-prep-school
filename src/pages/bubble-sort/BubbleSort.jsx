@@ -1,8 +1,8 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
 import { CodeBlock } from "../../components/CodeBlock.jsx";
 import { BasedIndexCodeBlock, IndexSwitch } from "../../components/BasedIndexCodeBlock/BasedIndexCodeBlock.jsx";
-import { AlgorithmAnimation, Arrow } from "../../components/AlgorithmAnimation/AlgorithmAnimation.jsx";
-import { convertBoolean } from "../../components/utils.js";
+import { AlgorithmAnimation, addStep, addGroupedSteps } from "../../components/AlgorithmAnimation/AlgorithmAnimation.jsx";
+import { convertBoolean, ordinalNumbersList, capitalize, addTrailingSpaces } from "../../components/utils.js";
 import { useState } from "react";
 import "./bubble-sort.css";
 
@@ -11,7 +11,7 @@ function Pseudocode({givenArray}) {
   return (
     <CodeBlock width="480px" height="480px" lineHeight="3.2">
   {`
-  A = ${givenArray != null ? givenArray: ''}
+  A = ${givenArray != null ? `[${givenArray}]`: ''}
   n = length(A)
   for i = 1 to n:
     for j = 1 to n - i:
@@ -22,36 +22,132 @@ function Pseudocode({givenArray}) {
   )
 }
 
-function VariableChanges({n, i, j, currentArray}) {
+function VariableChanges({i, j, currentArray, arrayAfter, isVisible}) {
+  const charsForOrdinals = 7
+  const iOneBased = i + 1
+  const jOneBased = j + 1
+  const n = currentArray?.length
+  const ordinalNumber = (variable) => addTrailingSpaces(capitalize(ordinalNumbersList?.[variable]), charsForOrdinals)
+  const showLine = (expression, trueOutput, falseOutput=' ') => isVisible[expression] ? trueOutput : falseOutput
   return (
     <CodeBlock width="480px" height="480px" lineHeight="2.2">
   {`
-  n = ${n && n}
-  i = ${i && i}
-  j = ${j && j}
-  n - i = ${n && n + 1}
-  A[j] = A[${j}] = ${j && currentArray[j]}
-  A[j + 1] = A[${j+1}] = ${j && currentArray[j+1]}
-  Is A[j] > A[j+1] = ${j && convertBoolean(currentArray[j] > currentArray[j+1])}
-  Swap: ${(j && currentArray[j] > currentArray[j+1])}
-  A = ${currentArray && currentArray}
+  n = ${showLine("n", n)}
+  i = ${showLine("i", iOneBased)} # ${showLine("outerLoop", ordinalNumber(iOneBased), ' '.repeat(charsForOrdinals))} iteration of outer loop
+  j = ${showLine("j", jOneBased)} # ${showLine("innerLoop", ordinalNumber(jOneBased), ' '.repeat(charsForOrdinals))} iteration of inner loop
+  n - i = ${showLine("n-i", n - iOneBased)}
+  A[j] = A[${showLine("A[j]Index", jOneBased)}] = ${showLine("A[j]", currentArray?.[j])}
+  A[j + 1] = A[${showLine("A[j+1]Index", jOneBased+1)}] = ${showLine("A[j+1]", currentArray?.[j+1])}
+  Is A[j] > A[j+1] = ${showLine("isGreater", convertBoolean(currentArray?.[j] > currentArray?.[j+1]))}
+  Swap: ${(showLine("doSwap", convertBoolean(currentArray?.[j] > currentArray?.[j+1])))}
+  A = ${showLine("A", `[${arrayAfter}]`)}
   `}
     </CodeBlock>
   )
 }
 
 
-function generateSteps(input) {
-  console.log(`Steps generated with input ${input}`);
-}
-
-
 export function BubbleSort() {
-  const [n, setN] = useState(null);
-  const [j, setJ] = useState(null);
-  const [i, setI] = useState(null);
-  const [currentArray, setCurrentArray] = useState(null);
   const [index, setIndex] = useState(1);
+
+  const expressions = ["n", "i", "outerLoop", "j", "innerLoop", "n-i", "A[j]Index", "A[j]", "A[j+1]Index", "A[j+1]", "isGreater", "doSwap", "A"]
+  const [ isVisible, setVisible ] = useState(
+    Object.fromEntries(expressions.map(expression => [expression, false]))
+  )
+
+  const [i, setI] = useState(null);
+  const [j, setJ] = useState(null);
+  const [currentArray, setCurrentArray] = useState(null);
+  const [arrayAfter, setArrayAfter] = useState(null);
+
+  const setExpressionVisibility = (expression, boolean) => {
+    setVisible(
+      previous => ({ ...previous, [expression]: boolean })
+    )
+  }
+
+  function generateSteps(arr, setState) {
+    let steps = [];
+    addStep(steps, setCurrentArray, [...arr])
+    addStep(steps, setArrayAfter, [...arr])
+    addStep(steps, setExpressionVisibility, "A", true);
+    addStep(steps, setExpressionVisibility, "n", true);
+
+    let innerLoop = 0;
+    
+    for (let i = 0; i < arr.length - 1; i++) {
+      for (let j = 0; j < arr.length - i - 1; j++) {
+        const isNewOuterLoop = j == 0
+        innerLoop += 1;
+        let clearingSteps = [
+          { fn: setExpressionVisibility, args: ["j", false]},
+          { fn: setExpressionVisibility, args: ["innerLoop", false]},
+          { fn: setExpressionVisibility, args: ["A[j]Index", false]},
+          { fn: setExpressionVisibility, args: ["A[j]", false]},
+          { fn: setExpressionVisibility, args: ["A[j+1]Index", false]},
+          { fn: setExpressionVisibility, args: ["A[j+1]", false]},
+          { fn: setExpressionVisibility, args: ["isGreater", false]},
+          { fn: setExpressionVisibility, args: ["doSwap", false]},
+          { fn: setCurrentArray, args: [[...arr]]}
+        ]
+        if (isNewOuterLoop) {
+          clearingSteps.push(
+            {fn: setExpressionVisibility, args: ["i", false]},
+            {fn: setExpressionVisibility, args: ["n-i", false]},
+            {fn: setExpressionVisibility, args: ["outerLoop", false]},
+          )
+        }
+
+        if (innerLoop > 1) {
+        addGroupedSteps(steps, clearingSteps)
+        }
+
+        if (isNewOuterLoop) {
+          addStep(steps, setI, i);
+          addStep(steps, setExpressionVisibility, "i", true);
+          addStep(steps, setExpressionVisibility, "outerLoop", true);
+        }
+
+        addStep(steps, setJ, j);
+
+        if (arr[j] > arr[j + 1]) {
+          [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+        }
+
+        addStep(steps, setExpressionVisibility, "j", true)
+        addStep(steps, setExpressionVisibility, "innerLoop", true);
+
+        if (isNewOuterLoop) {
+          addStep(steps, setExpressionVisibility, "n-i", true)
+        }
+
+        const stepsToAdd = ["A[j]Index", "A[j]", "A[j+1]Index", "A[j+1]"
+        ]
+
+        stepsToAdd.forEach((expression) => {
+          addStep(steps, setExpressionVisibility, expression, true)
+        });
+
+        ["isGreater", "doSwap"].forEach((expression) => {
+          addStep(steps, setExpressionVisibility, expression, true)
+        });
+        
+        addStep(steps, setArrayAfter, [...arr])
+    }
+  }
+    addStep(steps, setState, "completed")
+    return steps;
+  }
+
+  function clear() {
+    setI(null);
+    setJ(null);
+    setCurrentArray(null);
+    setArrayAfter(null);
+    Object.keys(isVisible).forEach((expression) => {
+      setExpressionVisibility(expression, false)
+    })
+  }
 
   function handleClick() {
     setIndex((prevIndex) => (prevIndex === 1 ? 0 : 1))
@@ -222,7 +318,7 @@ export function BubbleSort() {
               list, step-by-step.
             </p>
 
-            <AlgorithmAnimation pseudocode={(givenArray) => <Pseudocode givenArray={givenArray} />} variableChanges={<VariableChanges n={n} i={i} j={j} currentArray={currentArray}/>} generateSteps={generateSteps}/>
+            <AlgorithmAnimation pseudocode={(givenArray) => <Pseudocode givenArray={givenArray} />} variableChanges={<VariableChanges i={i} j={j} currentArray={currentArray} isVisible={isVisible} arrayAfter={arrayAfter}/>} generateSteps={generateSteps} clear={clear}/>
 
             <p>
               Now, let's discuss bubble sort's

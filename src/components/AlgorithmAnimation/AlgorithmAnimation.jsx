@@ -1,8 +1,8 @@
 import styles from "./AlgorithmAnimation.module.css";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { capitalize } from "../utils.js";
 
-const speeds = ["slow", "medium", "fast", "fastest"]
+const speeds = {"slow": 2000, "medium": 1000, "fast": 500, "fastest": 200}
 
 export function Arrow() {
   return (
@@ -33,14 +33,24 @@ function parseInput(input) {
     return inputArr.map((num) => Number(num));
 }
 
+export function addStep(steps, fn, ...args) {
+  steps.push({ fn, args });
+}
 
-export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps}) {
+
+export function addGroupedSteps(steps, fnArr) {
+  steps.push(fnArr);
+}
+
+
+export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, clear}) {
     const refElement = useRef();
     const [state, setState] = useState("inactive");
     const [speed, setSpeed] = useState(null);
     const [isValid, setValid] = useState(false);
     const [input, setInput] = useState(null);
     const [givenArray, setGivenArray] = useState(null);
+    const [steps, setSteps] = useState([]);
 
     const isInactive = state == "inactive";
     const isReady = state == "ready";
@@ -49,18 +59,50 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps})
     const isResumed = state == "resumed";
     const isCompleted = state == "completed";
 
+    useEffect(() => {
+        if (speed === null) return;
+        runInSteps(speed)
+     }, [speed])
+
+    const delay = (ms) => new Promise((res) => setTimeout(res, ms));
+
+    const runInSteps = async (givenSpeed) => {
+        let aSteps = await steps;
+        for (const [index, step] of aSteps.entries()) {
+        if (step == undefined) {
+            continue;
+        }
+        if (isPaused) {
+            break;
+        }
+        if (Array.isArray(step)) {
+            step.forEach(({ fn, args }) => fn(...args));
+        } else {
+            step.fn(...step.args);
+        }
+        await delay(speeds[givenSpeed]);
+        aSteps[index] = undefined;
+        }
+    } 
+
     function handleStateButtonClick(givenState) {
         setState(givenState);
+        if (givenState == "inactive") {
+            setGivenArray(null);
+            setSpeed(null);
+            clear();
+            setSteps([]);
+        }
     }
 
-    function handleSpeedButtonClick(speed) {
-        setSpeed(speed);
+    function handleSpeedButtonClick(givenSpeed) {
+        setSpeed(givenSpeed);
         if (isReady) {
             setState("playing");
             setGivenArray(parseInput(input))
-            generateSteps(parseInput(input));
+            setSteps(generateSteps(parseInput(input), setState));
+            }
         }
-    }
 
     function handleChange(e) {
         const inputValue = e.currentTarget.value
@@ -76,6 +118,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps})
             type="text"
             ref={refElement}
             onChange={handleChange}
+            disabled={!isInactive}
             />
 
             <div className={styles.animationBtnSection}>
@@ -103,7 +146,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps})
                     {isReady ? 'Select': 'Change'} speed:
                 </p>
                 <div className={styles.speedBtnContainer}>
-                    {speeds.map((s) => (
+                    {Object.keys(speeds).map((s) => (
                         <button key={s} onClick={() => handleSpeedButtonClick(s)} className={`${styles[`${s}Btn`]} ${styles.speedBtns} ${speed == s ? '': 'inactive'}`} disabled={speed == s}>{capitalize(s)}</button>
                     ))}
                 </div>

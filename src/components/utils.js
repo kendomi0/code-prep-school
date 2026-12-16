@@ -62,6 +62,10 @@ export function isInScientificNotation(num) {
   return String(num).includes("e")
 }
 
+export function addTrailingSpaces(str, chars) {
+  return str + " ".repeat(chars - str.length)
+}
+
 export const ordinalNumbersList = {
   1: "first",
   2: "second",
