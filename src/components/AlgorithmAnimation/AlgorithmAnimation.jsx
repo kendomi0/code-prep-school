@@ -52,6 +52,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
     speedRef.current = speed;
 
     const stateRef = useRef();
+    stateRef.current = state;
 
     const [isValid, setValid] = useState(false);
     const [input, setInput] = useState(null);
@@ -67,10 +68,10 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
 
     
     useEffect(() => {
-        if (steps.length > 0) {
+        if (steps.length > 0 && (isResumed || isPlaying)) {
             runInSteps()
         }
-     }, [steps])
+     }, [steps, state])
     
 
     const delay = (ms) => new Promise((res) => setTimeout(res, ms));
@@ -79,11 +80,15 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
         let aSteps = await steps;
         for (const [index, step] of aSteps.entries()) {
             const currentSpeed = speedRef.current
-            console.log(step)
+            const currentState = stateRef.current
             if (step == undefined) {
                 continue;
             }
-            if (isPaused) {
+            if (currentState == 'paused') {
+                break;
+            }
+            if (currentState == 'inactive') {
+                setSteps([])
                 break;
             }
             if (Array.isArray(step)) {
@@ -102,7 +107,6 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
             setGivenArray(null);
             setSpeed(null);
             clear();
-            setSteps([]);
         }
     }
 
@@ -132,7 +136,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
             disabled={!isInactive}
             />
 
-            <div className={styles.animationBtnSection}>
+            <div ref={stateRef} className={styles.animationBtnSection}>
                 <button onClick={() => handleStateButtonClick("ready")} className={`${styles.animationBtns} ${isInactive || isReady ? '': 'hidden'} ${isValid ? '' : 'inactive'}`} disabled={!isValid} style={{cursor: isValid ? 'pointer' : 'not-allowed'}}>
                     { isValid ? <span><i className="fa-solid fa-play"></i> Play</span> : parseInput(input) }
                 </button>
