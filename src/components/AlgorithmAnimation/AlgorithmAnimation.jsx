@@ -123,7 +123,8 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
     return (
         <div className="animation-container">
             <input
-            className={`${styles.numberListInput} animation-input`}
+            name="algorithmAnimationInput"
+            className={`${styles.numberListInput}`}
             type="text"
             ref={refElement}
             onChange={handleChange}
