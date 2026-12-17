@@ -156,7 +156,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
                 </p>
                 <div className={styles.speedBtnContainer}>
                     {Object.keys(speeds).map((s) => (
-                        <button key={s} onClick={() => handleSpeedButtonClick(s)} className={`${styles[`${s}Btn`]} ${styles.speedBtns} ${speed == s ? '': 'inactive'}`} disabled={speed == s}>{capitalize(s)}</button>
+                        <button key={s} onClick={() => handleSpeedButtonClick(s)} className={`${styles[`${s}Btn`]} ${styles.speedBtns} ${speed == s ? '': 'inactive'}`} style={{ cursor: speed == s ? 'default' : 'pointer' }} disabled={speed == s}>{capitalize(s)}</button>
                     ))}
                 </div>
                 <div ref={speedRef}></div>
