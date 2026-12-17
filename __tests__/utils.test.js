@@ -1,4 +1,4 @@
-import { reverseMap } from "../src/components/utils.js";
+import { reverseMap } from "../src/lib/utils.js";
 
 it("reverses a map", () => {
   let testMap = new Map([

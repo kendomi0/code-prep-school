@@ -1,4 +1,4 @@
-import { factorial, capitalize, count, isDecimal, isInScientificNotation } from "../../components/utils.js";
+import { factorial, capitalize, count, isDecimal, isInScientificNotation } from "../../lib/utils.js";
 import { useState, useRef } from 'react';
 
 const logComplexities = ["logarithmic", "linearithmic"]

@@ -2,7 +2,7 @@ import { PageLayout } from "../components/PageLayout.jsx";
 import { CodeBlock } from "../components/CodeBlock.jsx";
 import { BasedIndexCodeBlock, IndexSwitch } from "../components/BasedIndexCodeBlock/BasedIndexCodeBlock.jsx";
 import { AlgorithmAnimation, addStep, addGroupedSteps } from "../components/AlgorithmAnimation/AlgorithmAnimation.jsx";
-import { convertBoolean, ordinalNumbersList, capitalize, addTrailingSpaces } from "../components/utils.js";
+import { convertBoolean, ordinalNumbersList, capitalize, addTrailingSpaces } from "../lib/utils.js";
 import { useState } from "react";
 
 function Pseudocode({givenArray, linesToHighlight}) {

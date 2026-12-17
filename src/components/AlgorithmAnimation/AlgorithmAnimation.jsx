@@ -1,6 +1,6 @@
 import styles from "./AlgorithmAnimation.module.css";
 import { useState, useRef, useEffect } from "react";
-import { capitalize } from "../utils.js";
+import { capitalize } from "../../lib/utils.js";
 
 const speeds = {"slow": 2000, "medium": 1000, "fast": 500, "fastest": 200}
 

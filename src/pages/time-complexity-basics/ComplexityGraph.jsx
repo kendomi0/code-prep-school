@@ -1,6 +1,6 @@
 import { Line } from "react-chartjs-2";
 import { useState } from "react";
-import { factorial } from "../../components/utils.js";
+import { factorial } from "../../lib/utils.js";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement } from "chart.js";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement);
 
