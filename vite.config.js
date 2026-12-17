@@ -10,10 +10,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        bubbleSort: resolve(
-          __dirname,
-          "./src/pages/bubble-sort/bubble-sort.html",
-        ),
       },
     },
   },

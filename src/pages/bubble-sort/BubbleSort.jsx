@@ -4,7 +4,6 @@ import { BasedIndexCodeBlock, IndexSwitch } from "../../components/BasedIndexCod
 import { AlgorithmAnimation, addStep, addGroupedSteps } from "../../components/AlgorithmAnimation/AlgorithmAnimation.jsx";
 import { convertBoolean, ordinalNumbersList, capitalize, addTrailingSpaces } from "../../components/utils.js";
 import { useState } from "react";
-import "./bubble-sort.css";
 
 function Pseudocode({givenArray, linesToHighlight}) {
   return (
