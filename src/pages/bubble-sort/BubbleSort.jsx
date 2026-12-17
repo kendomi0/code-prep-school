@@ -6,18 +6,15 @@ import { convertBoolean, ordinalNumbersList, capitalize, addTrailingSpaces } fro
 import { useState } from "react";
 import "./bubble-sort.css";
 
-
-function Pseudocode({givenArray}) {
+function Pseudocode({givenArray, linesToHighlight}) {
   return (
-    <CodeBlock width="480px" height="480px" lineHeight="3.2">
-  {`
-  A = ${givenArray != null ? `[${givenArray}]`: ''}
+    <CodeBlock width="480px" height="480px" lineHeight="3.8" showLineNumbers={true} linesToHighlight={linesToHighlight}>
+  {`  A = ${givenArray != null ? `[${givenArray}]`: ''}
   n = length(A)
   for i = 1 to n:
     for j = 1 to n - i:
       if A[j] > A[j+1]:
-        swap(A[j], A[j+1])
-  `}
+        swap(A[j], A[j+1])`}
     </CodeBlock>
   )
 }
@@ -30,9 +27,8 @@ function VariableChanges({i, j, currentArray, arrayAfter, isVisible}) {
   const ordinalNumber = (variable) => addTrailingSpaces(capitalize(ordinalNumbersList?.[variable]), charsForOrdinals)
   const showLine = (expression, trueOutput, falseOutput=' ') => isVisible[expression] ? trueOutput : falseOutput
   return (
-    <CodeBlock width="480px" height="480px" lineHeight="2.2">
-  {`
-  n = ${showLine("n", n)}
+    <CodeBlock width="480px" height="480px" lineHeight="2.5">
+  {`  n = ${showLine("n", n)}
   i = ${showLine("i", iOneBased)} # ${showLine("outerLoop", ordinalNumber(iOneBased), ' '.repeat(charsForOrdinals))} iteration of outer loop
   j = ${showLine("j", jOneBased)} # ${showLine("innerLoop", ordinalNumber(jOneBased), ' '.repeat(charsForOrdinals))} iteration of inner loop
   n - i = ${showLine("n-i", n - iOneBased)}
@@ -40,8 +36,7 @@ function VariableChanges({i, j, currentArray, arrayAfter, isVisible}) {
   A[j + 1] = A[${showLine("A[j+1]Index", jOneBased+1)}] = ${showLine("A[j+1]", currentArray?.[j+1])}
   Is A[j] > A[j+1] = ${showLine("isGreater", convertBoolean(currentArray?.[j] > currentArray?.[j+1]))}
   Swap: ${(showLine("doSwap", convertBoolean(currentArray?.[j] > currentArray?.[j+1])))}
-  A = ${showLine("A", `[${arrayAfter}]`)}
-  `}
+  A = ${showLine("A", `[${arrayAfter}]`)}`}
     </CodeBlock>
   )
 }
@@ -57,6 +52,7 @@ export function BubbleSort() {
 
   const [i, setI] = useState(null);
   const [j, setJ] = useState(null);
+  const [pLinesToHighlight, setPLinesToHighlight] = useState([])
   const [currentArray, setCurrentArray] = useState(null);
   const [arrayAfter, setArrayAfter] = useState(null);
 
@@ -68,9 +64,15 @@ export function BubbleSort() {
 
   function generateSteps(arr, setState) {
     let steps = [];
-    addStep(steps, setCurrentArray, [...arr])
-    addStep(steps, setArrayAfter, [...arr])
-    addStep(steps, setExpressionVisibility, "A", true);
+
+    addGroupedSteps(steps, [
+      {fn: setCurrentArray, args: [[...arr]]},
+      {fn: setArrayAfter, args: [[...arr]]},
+      {fn: setPLinesToHighlight, args: [[1]]},
+      {fn: setExpressionVisibility, args: ["A", true]}
+    ])
+
+    addStep(steps, setPLinesToHighlight, [2])
     addStep(steps, setExpressionVisibility, "n", true);
 
     let innerLoop = 0;
@@ -80,6 +82,7 @@ export function BubbleSort() {
         const isNewOuterLoop = j == 0
         innerLoop += 1;
         let clearingSteps = [
+          { fn: setPLinesToHighlight, args: [[]]},
           { fn: setExpressionVisibility, args: ["j", false]},
           { fn: setExpressionVisibility, args: ["innerLoop", false]},
           { fn: setExpressionVisibility, args: ["A[j]Index", false]},
@@ -104,16 +107,20 @@ export function BubbleSort() {
 
         if (isNewOuterLoop) {
           addStep(steps, setI, i);
+          addStep(steps, setPLinesToHighlight, [3])
           addStep(steps, setExpressionVisibility, "i", true);
           addStep(steps, setExpressionVisibility, "outerLoop", true);
         }
 
         addStep(steps, setJ, j);
 
+        let swap = false
         if (arr[j] > arr[j + 1]) {
           [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+          swap = true
         }
 
+        addStep(steps, setPLinesToHighlight, [4])
         addStep(steps, setExpressionVisibility, "j", true)
         addStep(steps, setExpressionVisibility, "innerLoop", true);
 
@@ -121,21 +128,28 @@ export function BubbleSort() {
           addStep(steps, setExpressionVisibility, "n-i", true)
         }
 
-        const stepsToAdd = ["A[j]Index", "A[j]", "A[j+1]Index", "A[j+1]"
-        ]
+        addStep(steps, setPLinesToHighlight, [5])
+        addStep(steps, setExpressionVisibility, "A[j]Index", true)
+        addStep(steps, setExpressionVisibility, "A[j]", true)
 
-        stepsToAdd.forEach((expression) => {
-          addStep(steps, setExpressionVisibility, expression, true)
-        });
+        addStep(steps, setExpressionVisibility, "A[j+1]Index", true)
+        addStep(steps, setExpressionVisibility, "A[j+1]", true);
+        addStep(steps, setExpressionVisibility, "isGreater", true)
 
-        ["isGreater", "doSwap"].forEach((expression) => {
-          addStep(steps, setExpressionVisibility, expression, true)
-        });
+        if (swap) {
+          addStep(steps, setPLinesToHighlight, [6])
+        }
+        addStep(steps, setExpressionVisibility, "doSwap", true)
         
         addStep(steps, setArrayAfter, [...arr])
     }
   }
-    addStep(steps, setState, "completed")
+    addGroupedSteps(steps,
+      [
+        {fn: setPLinesToHighlight, args: [[]]},
+        {fn: setState, args: ["completed"]}
+      ]
+    )
     return steps;
   }
 
@@ -144,6 +158,7 @@ export function BubbleSort() {
     setJ(null);
     setCurrentArray(null);
     setArrayAfter(null);
+    setPLinesToHighlight([]);
     Object.keys(isVisible).forEach((expression) => {
       setExpressionVisibility(expression, false)
     })
@@ -318,7 +333,7 @@ export function BubbleSort() {
               list, step-by-step.
             </p>
 
-            <AlgorithmAnimation pseudocode={(givenArray) => <Pseudocode givenArray={givenArray} />} variableChanges={<VariableChanges i={i} j={j} currentArray={currentArray} isVisible={isVisible} arrayAfter={arrayAfter}/>} generateSteps={generateSteps} clear={clear}/>
+            <AlgorithmAnimation pseudocode={(givenArray) => <Pseudocode givenArray={givenArray} linesToHighlight={pLinesToHighlight} />}variableChanges={<VariableChanges i={i} j={j} currentArray={currentArray} isVisible={isVisible} arrayAfter={arrayAfter} />} generateSteps={generateSteps} clear={clear}/>
 
             <p>
               Now, let's discuss bubble sort's

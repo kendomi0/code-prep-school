@@ -4,12 +4,6 @@ import { capitalize } from "../utils.js";
 
 const speeds = {"slow": 2000, "medium": 1000, "fast": 500, "fastest": 200}
 
-export function Arrow() {
-  return (
-    <i className="fa-solid fa-arrow-left"></i>
-  )
-}
-
 const errorMessages = {
     invalidLength: "Enter between 2 and 10 numbers",
     invalidChar: "Enter only numbers and commas",
