@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { DesktopHeader } from "./components/DesktopHeader.jsx";
+import { Header } from "./components/Header.jsx";
 import { LandingPage } from "./pages/LandingPage.jsx";
 import { Wrapper } from "./components/Wrapper.jsx";
 import { Footer } from "./components/Footer.jsx";
@@ -17,7 +17,7 @@ export default function App() {
     return (
         <BrowserRouter>
             <Wrapper>
-                <DesktopHeader />
+                <Header />
                     <Routes>
                         <Route path="/" element={<LandingPage />} />
                         <Route path="/time-complexity-basics" element={<TimeComplexityBasics />} />

@@ -194,7 +194,7 @@ header {
   border-bottom: 1px solid #2a2a3d;
 }
 
-#mobile-header {
+.mobile-header {
   display: none;
   flex-direction: row;
   justify-content: space-between;
@@ -258,7 +258,7 @@ header {
   font-size: 20px;
 }
 
-.dropdown#dropdown-algorithms .nav-links {
+.dropdown.dropdown-algorithms .nav-links {
   min-width: 150px;
 }
 
@@ -318,11 +318,11 @@ header {
   padding: 10px;
 }
 
-.mobile-dropdown#mobile-dropdown-algorithms .nav-links {
+.mobile-dropdown.mobile-dropdown-algorithms .nav-links {
   min-width: 150px;
 }
 
-#full-mobile-dropdown {
+.full-mobile-dropdown {
   visibility: hidden;
   position: absolute;
   min-width: 250px;
@@ -333,7 +333,7 @@ header {
   border-radius: 6px;
 }
 
-#mobile-menu-icon {
+.mobile-menu-icon {
   position: relative;
   cursor: pointer;
 }
@@ -442,12 +442,12 @@ math {
 }
 
 @media (max-width: 1024px) {
-  #mobile-header {
+  .mobile-header {
     display: flex;
     visibility: visible;
   }
 
-  #app-header {
+  .desktop-header {
     display: none;
   }
 
