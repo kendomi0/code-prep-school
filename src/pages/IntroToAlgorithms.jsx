@@ -1,5 +1,6 @@
 import { PageLayout } from "../components/PageLayout.jsx";
 import { CodeBlock } from "../components/CodeBlock.jsx";
+import { Link } from "react-router-dom";
 
 export function IntroToAlgorithms() {
     return (
@@ -341,9 +342,8 @@ export function IntroToAlgorithms() {
           <p>
             Now that you&rsquo;ve seen examples of algorithm pseudocode, you can
             read all about more algorithms, like
-            {/* TODO: Add links once the insertion sort and bubble sort pages have been converted */}
-            {' '}<a data-link="insertion-sort">insertion sort</a> and
-            {' '}<a data-link="bubble-sort">bubble sort</a>.
+            {' '}<Link to="/insertion-sort">insertion sort</Link> and
+            {' '}<Link to="/bubble-sort">bubble sort</Link>.
           </p>
         </PageLayout>
     )

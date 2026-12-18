@@ -1,5 +1,6 @@
 import { PageLayout } from "../components/PageLayout.jsx";
 import { CodeBlock } from "../components/CodeBlock.jsx";
+import { Link } from "react-router-dom";
 
 export function ConstantTimeComplexity() {
     return (
@@ -109,8 +110,7 @@ export function ConstantTimeComplexity() {
             to <span className="inline-code"> O(n)</span> to account for having to
             shift the positions of the list&rsquo;s other elements. You can read
             a more thorough explanation of this on the
-            {/* TODO: Update link once the Linear Time Complexity page has been added */}
-            {' '}<a data-link="linear-time-complexity">Linear Time Complexity</a>
+            {' '}<Link to="/linear-time-complexity">Linear Time Complexity</Link>
             {' '}page.
           </p>
 

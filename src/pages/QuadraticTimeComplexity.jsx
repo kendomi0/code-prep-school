@@ -139,8 +139,7 @@ export function QuadraticTimeComplexity() {
                 <p>
                     Some examples of algorithms with worst- and average-case time
                     complexities of O(n<sup>2</sup>) and &#920;(n<sup>2</sup>){' '}
-                    {/* TODO: Update links once the bubble sort and insertion pages have been converted */}
-                    respectively are {' '}<a data-link="bubble-sort">bubble sort</a>{' '} and {' '}<a data-link="insertion-sort">insertion sort</a>.
+                    respectively are {' '}<Link to="/bubble-sort">bubble sort</Link>{' '} and {' '}<Link to="/insertion-sort">insertion sort</Link>.
                     However, with those algorithms, their best-case time complexities, which is when
                     the given list is already sorted, are &#937;(n), because their inner
                     loops don't run if the condition is not satisfied.

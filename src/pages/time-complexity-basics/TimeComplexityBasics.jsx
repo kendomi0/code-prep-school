@@ -2,6 +2,7 @@ import { PageLayout } from "../../components/PageLayout.jsx";
 import { ComplexityGraph } from "./ComplexityGraph.jsx";
 import { ComplexityCalculator } from "./ComplexityCalculator.jsx";
 import { CodeBlock } from "./../../components/CodeBlock.jsx";
+import { Link } from "react-router-dom";
 import "./time-complexity-basics.css";
 
 export function TimeComplexityBasics() {
@@ -76,7 +77,7 @@ export function TimeComplexityBasics() {
           been registered with the system. This form of searching is called
           linear search. To read more about this specific type of algorithm,
           check out the 
-          {' '}<a data-link="intro-to-algorithms">Intro to Algorithms</a> page.
+          {' '}<Link to="/intro-to-algorithms">Intro to Algorithms</Link> page.
         </p>
 
         <p>
