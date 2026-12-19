@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { Header } from "./components/Header.jsx";
+import { Header } from "./components/Header/Header.jsx";
 import { LandingPage } from "./pages/LandingPage.jsx";
 import { Wrapper } from "./components/Wrapper.jsx";
 import { Footer } from "./components/Footer.jsx";

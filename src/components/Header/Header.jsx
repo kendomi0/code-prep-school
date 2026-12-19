@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { capitalizeAllWords } from "../lib/utils.js";
+import { capitalizeAllWords } from "../../lib/utils.js";
+import styles from "./Header.module.css";
 
 const timeComplexityPages = [
     "time complexity basics", "built-in methods", "constant time complexity", "linear time complexity", "quadratic time complexity", "time complexity quiz"
@@ -36,7 +37,7 @@ function NavLinks({category, isMobile}) {
     <>
         {Object.entries(categories[category]).map(
             ([page, path]) => (
-                <Link to={path} key={page} className={ isMobile ? 'mobile-nav-item' : 'nav-item' }>{capitalizeAllWords(page)}</Link>
+                <Link to={path} key={page} className={ isMobile ? styles.mobileNavItem : styles.navItem }>{capitalizeAllWords(page)}</Link>
             )
         )}
     </>
@@ -67,28 +68,28 @@ function MobileHeader() {
     }, [currentPage]);
 
     return (
-            <header className="mobile-header">
-            <Link to="/" className="mobile-title">CodePrepSchool</Link>
-            <nav className="mobile-nav">
-                <div className="mobile-menu-icon">
+            <header className={styles.mobileHeader}>
+            <Link to="/" className={styles.mobileTitle}>CodePrepSchool</Link>
+            <nav className={styles.mobileNav}>
+                <div className={styles.mobileMenuIcon}>
                     <i className="fa-solid fa-bars fa-xl" onClick={handleDropdownClick}></i>
-                    <div className="full-mobile-dropdown" style={{visibility: isDropdownOpen ? 'visible': 'hidden'}}>
-                        <div className="mobile-dropdown">
-                            <div className="mobile-dropdown-title mobile-odd-nav" onClick={() => handleSubdropdownClick("time complexity")}>
+                    <div className={styles.fullMobileDropdown} style={{visibility: isDropdownOpen ? 'visible': 'hidden'}}>
+                        <div className={styles.mobileDropdown}>
+                            <div className={`${styles.mobileDropdownTitle} ${styles.mobileOddNav}`} onClick={() => handleSubdropdownClick("time complexity")}>
                                 Time Complexity
                                 <i className="fa-solid fa-caret-down"></i>
                             </div>
-                            <div className="mobile-nav-links"
+                            <div className={styles.mobileNavLinks}
                             style={{ display: isSubdropdownOpen["time complexity"] ? "block" : "none" }}>
                                 <NavLinks category="timeComplexity" isMobile={ true } />
                             </div>
                         </div>
-                        <div className="mobile-dropdown dropdown-algorithms">
-                            <div className="mobile-dropdown-title mobile-even-nav" onClick={() => handleSubdropdownClick("algorithms")}>
+                        <div className={`${styles.mobileDropdown} ${styles.dropdownAlgorithms}`}>
+                            <div className={`${styles.mobileDropdownTitle} ${styles.mobileEvenNav}`} onClick={() => handleSubdropdownClick("algorithms")}>
                                 Algorithms
                                 <i className="fa-solid fa-caret-down"></i>
                             </div>
-                            <div className="mobile-nav-links"
+                            <div className={styles.mobileNavLinks}
                             style={{ display: isSubdropdownOpen["algorithms"] ? "block" : "none" }}>
                                 <NavLinks category="algorithms" isMobile = { true } />
                             </div>
@@ -102,24 +103,24 @@ function MobileHeader() {
 
 function DesktopHeader () {
     return (
-        <header className="desktop-header">
-            <Link to="/" className="title">CodePrepSchool</Link>
-            <nav className="nav-dropdown">
-                <div className="dropdown">
-                    <div className="dropdown-title">
+        <header className={styles.desktopHeader}>
+            <Link to="/" className={styles.title}>CodePrepSchool</Link>
+            <nav className={styles.navDropdown}>
+                <div className={styles.dropdown}>
+                    <div className={styles.dropdownTitle}>
                         Time Complexity
                         <i className="fa-solid fa-caret-down"></i>
                     </div>
-                    <div className="nav-links">
+                    <div className={styles.navLinks}>
                         <NavLinks category="timeComplexity" isMobile = { false } />
                     </div>
                 </div>
-                <div className="dropdown dropdown-algorithms">
-                    <div className="dropdown-title">
+                <div className={`${styles.dropdown} ${styles.dropdownAlgorithms}`}>
+                    <div className={styles.dropdownTitle}>
                         Algorithms
                         <i className="fa-solid fa-caret-down"></i>
                     </div>
-                    <div className="nav-links">
+                    <div className={styles.navLinks}>
                         <NavLinks category="algorithms" isMobile = { false } />
                     </div>
                 </div>
