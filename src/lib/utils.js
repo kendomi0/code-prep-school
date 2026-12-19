@@ -50,6 +50,14 @@ export function capitalize(str) {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+export function capitalizeAllWords(str) {
+  let capitalizedWords = str.split(" ").map((word) => capitalize(word)).join(" ")
+  if (str.includes("-")) {
+    capitalizedWords = capitalizedWords.split("-").map((phrase) => capitalize(phrase)).join("-")
+  }
+  return capitalizedWords
+}
+
 export function count(str, char) {
   return str.split(char).length - 1;
 }

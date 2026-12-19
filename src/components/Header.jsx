@@ -1,11 +1,51 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { capitalizeAllWords } from "../lib/utils.js";
+
+const timeComplexityPages = [
+    "time complexity basics", "built-in methods", "constant time complexity", "linear time complexity", "quadratic time complexity", "time complexity quiz"
+]
+
+const algorithmsPages = [
+    "intro to algorithms", "insertion sort", "bubble sort"
+]
+
+const convertToPath = (page) => {
+    return "/" + page.toLowerCase().replaceAll(" ", "-")
+}
+
+const timeComplexityPaths = Object.fromEntries(
+    timeComplexityPages.map(
+        (page) => [page, convertToPath(page)]
+    )
+)
+
+const algorithmsPaths = Object.fromEntries(
+    algorithmsPages.map(
+        (page) => [page, convertToPath(page)]
+    )
+)
+
+function NavLinks({category, isMobile}) {
+    const categories = {
+        timeComplexity: timeComplexityPaths,
+        algorithms: algorithmsPaths
+    }
+    return (
+    <>
+        {Object.entries(categories[category]).map(
+            ([page, path]) => (
+                <Link to={path} key={page} className={ isMobile ? 'mobile-nav-item' : 'nav-item' }>{capitalizeAllWords(page)}</Link>
+            )
+        )}
+    </>
+    )
+}
 
 function MobileHeader() {
     const currentPage = useLocation();
 
-    const subdropdownTitles = ["time complexity", "algorithms"]
     const [isDropdownOpen, setDropdownOpen] = useState(false);
     const [isSubdropdownOpen, setSubdropdownOpen] = useState(
         {});
@@ -40,24 +80,7 @@ function MobileHeader() {
                             </div>
                             <div className="mobile-nav-links"
                             style={{ display: isSubdropdownOpen["time complexity"] ? "block" : "none" }}>
-                                <Link to="/time-complexity-basics" className="mobile-nav-item">
-                                    Time Complexity Basics
-                                </Link>
-                                <Link to="/built-in-methods" className="mobile-nav-item">
-                                    Built-In Methods
-                                </Link>
-                                <Link to="/constant-time-complexity" className="mobile-nav-item">
-                                    Constant Time Complexity
-                                </Link>
-                                <Link to="/linear-time-complexity" className="mobile-nav-item">
-                                    Linear Time Complexity
-                                </Link>
-                                <Link to="/quadratic-time-complexity" className="mobile-nav-item">
-                                    Quadratic Time Complexity
-                                </Link>
-                                <Link to="/time-complexity-quiz" className="mobile-nav-item">
-                                    Time Complexity Quiz
-                                </Link>
+                                <NavLinks category="timeComplexity" isMobile={ true } />
                             </div>
                         </div>
                         <div className="mobile-dropdown dropdown-algorithms">
@@ -67,15 +90,7 @@ function MobileHeader() {
                             </div>
                             <div className="mobile-nav-links"
                             style={{ display: isSubdropdownOpen["algorithms"] ? "block" : "none" }}>
-                                <Link to="/intro-to-algorithms" className="mobile-nav-item">
-                                    Intro to Algorithms
-                                </Link>
-                                <Link to="/insertion-sort" className="mobile-nav-item">
-                                    Insertion Sort
-                                </Link>
-                                <Link to="/bubble-sort" className="mobile-nav-item">
-                                    Bubble Sort
-                                </Link>
+                                <NavLinks category="algorithms" isMobile = { true } />
                             </div>
                         </div>
                     </div>
@@ -96,24 +111,7 @@ function DesktopHeader () {
                         <i className="fa-solid fa-caret-down"></i>
                     </div>
                     <div className="nav-links">
-                        <Link to="/time-complexity-basics" className="nav-item">
-                            Time Complexity Basics
-                        </Link>
-                        <Link to="/built-in-methods" className="nav-item">
-                            Built-In Methods
-                        </Link>
-                        <Link to="/constant-time-complexity" className="nav-item">
-                            Constant Time Complexity
-                        </Link>
-                        <Link to="/linear-time-complexity" className="nav-item">
-                            Linear Time Complexity
-                        </Link>
-                        <Link to="quadratic-time-complexity" className="nav-item">
-                            Quadratic Time Complexity
-                        </Link>
-                        <Link to="/time-complexity-quiz" className="nav-item">
-                            Time Complexity Quiz
-                        </Link>
+                        <NavLinks category="timeComplexity" isMobile = { false } />
                     </div>
                 </div>
                 <div className="dropdown dropdown-algorithms">
@@ -122,15 +120,7 @@ function DesktopHeader () {
                         <i className="fa-solid fa-caret-down"></i>
                     </div>
                     <div className="nav-links">
-                        <Link to="/intro-to-algorithms" className="nav-item">
-                            Intro to Algorithms
-                        </Link>
-                        <Link to="/insertion-sort" className="nav-item">
-                            Insertion Sort
-                        </Link>
-                        <Link to="bubble-sort" className="nav-item">
-                            Bubble Sort
-                        </Link>
+                        <NavLinks category="algorithms" isMobile = { false } />
                     </div>
                 </div>
             </nav>
