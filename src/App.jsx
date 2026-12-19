@@ -3,7 +3,7 @@ import { Header } from "./components/Header/Header.jsx";
 import { LandingPage } from "./pages/LandingPage/LandingPage.jsx";
 import { Wrapper } from "./components/Wrapper.jsx";
 import { Footer } from "./components/Footer.jsx";
-import { TimeComplexityBasics } from "./pages/time-complexity-basics/TimeComplexityBasics.jsx";
+import { TimeComplexityBasics } from "./pages/TimeComplexityBasics/TimeComplexityBasics.jsx";
 import { BuiltInMethods } from "./pages/BuiltInMethods.jsx";
 import { ConstantTimeComplexity } from "./pages/ConstantTimeComplexity.jsx";
 import { LinearTimeComplexity } from "./pages/LinearTimeComplexity.jsx";
