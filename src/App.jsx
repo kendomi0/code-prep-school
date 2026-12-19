@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Header } from "./components/Header/Header.jsx";
-import { LandingPage } from "./pages/LandingPage.jsx";
+import { LandingPage } from "./pages/LandingPage/LandingPage.jsx";
 import { Wrapper } from "./components/Wrapper.jsx";
 import { Footer } from "./components/Footer.jsx";
 import { TimeComplexityBasics } from "./pages/time-complexity-basics/TimeComplexityBasics.jsx";

@@ -1,23 +1,24 @@
 import { Link } from 'react-router-dom';
+import styles from "./LandingPage.module.css";
 
 export function LandingPage() {
     return (
         <>
             <main>
-                <div id="landing-page-main-text">
-                <p id="tagline">Make algorithms feel as intuitive as addition.</p>
+                <div className={styles.landingPageMainText}>
+                <p className={styles.tagline}>Make algorithms feel as intuitive as addition.</p>
 
-                <p id="site-description">
+                <p className={styles.siteDescription}>
                     One <span style={{ fontStyle: "italic" }}>interactive</span> step at a
                     time.
                 </p>
 
-                <div id="landing-page-button-container">
-                    <Link to="/time-complexity-basics" className="landing-page-button">
-                    <div className="landing-page-button-text">
-                        <p className="landing-page-button-title">Time Complexity</p>
+                <div className={styles.landingPageButtonContainer}>
+                    <Link to="/time-complexity-basics" className={styles.landingPageButton}>
+                    <div className={styles.landingPageButtonText}>
+                        <p className={styles.landingPageButtonTitle}>Time Complexity</p>
                         <svg
-                        className="landing-page-button-icon"
+                        className={styles.landingPageButtonIcon}
                         xmlns="http://www.w3.org/2000/svg"
                         width="1.5em"
                         height="1.5em"
@@ -34,16 +35,16 @@ export function LandingPage() {
                         />
                         </svg>
                     </div>
-                    <p className="landing-page-button-description">
+                    <p className={styles.landingPageButtonDescription}>
                         Learn what contributes to a code's runtime.
                     </p>
                     </Link>
 
-                    <Link to="intro-to-algorithms" className="landing-page-button">
-                    <div className="landing-page-button-text">
-                        <p className="landing-page-button-title">Algorithms</p>
+                    <Link to="intro-to-algorithms" className={styles.landingPageButton}>
+                    <div className={styles.landingPageButtonText}>
+                        <p className={styles.landingPageButtonTitle}>Algorithms</p>
                         <svg
-                        className="landing-page-button-icon"
+                        className={styles.landingPageButtonIcon}
                         xmlns="http://www.w3.org/2000/svg"
                         width="1.5em"
                         height="1.5em"
@@ -60,7 +61,7 @@ export function LandingPage() {
                         />
                         </svg>
                     </div>
-                    <p className="landing-page-button-description">
+                    <p className={styles.landingPageButtonDescription}>
                         Learn how sorting and searching works, line by line.
                     </p>
                     </Link>
