@@ -15,16 +15,19 @@ function QnA({questionId, handleClick, details, selectedAnswer}) {
     const question = details.question
     const answers = details.answers
     const feedback = details.messages
-    const code = Object.hasOwn(details, 'code') ? details.code : "test"
+    const code = Object.hasOwn(details, 'code') ? details.code : ""
     const correctAnswer = details.correct
     return (
         <div className={styles.question}>
             <p className={styles.qTitle}>
                 {questionNumber}. {question}
             </p>
-            <CodeBlock>
-            {code}
-            </CodeBlock>
+            { code !== "" ?
+                <CodeBlock>
+                {code}
+                </CodeBlock>
+                : null
+            }
             <div className={styles.quizAnswers}>
                 {Object.entries(answers).map(([letter, answer]) => (
                     <Answer key={`${questionId}-${letter}`} questionId={questionId} letter={letter} answer={answer} handleClick={handleClick} />
