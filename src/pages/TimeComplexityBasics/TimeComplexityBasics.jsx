@@ -3,7 +3,7 @@ import { ComplexityGraph } from "./ComplexityGraph.jsx";
 import { ComplexityCalculator } from "./ComplexityCalculator.jsx";
 import { CodeBlock } from "./../../components/CodeBlock.jsx";
 import { Link } from "react-router-dom";
-import "./time-complexity-basics.css";
+import styles from "./TimeComplexityBasics.module.css";
 
 export function TimeComplexityBasics() {
     return (
@@ -203,7 +203,7 @@ export function TimeComplexityBasics() {
 
         <ComplexityGraph />
 
-        <p id="constant-graph-disclaimer">
+        <p className={styles.constantGraphDisclaimer}>
           Disclaimer: O(1) doesn't necessarily mean the number of operations
           is 1; it's about how the number of operations does not change
           regardless of n changing.

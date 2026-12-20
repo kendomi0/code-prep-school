@@ -3,6 +3,7 @@ import { useState } from "react";
 import { factorial } from "../../lib/utils.js";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement } from "chart.js";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement);
+import styles from "./TimeComplexityBasics.module.css";
 
 // Toggle buttons for graph
 
@@ -11,7 +12,7 @@ const complexities = ["constant", "logarithmic", "linear", "linearithmic", "quad
 function ComplexityButton({complexity, handleClick, isActive}) {
     const capitalizedComplexity = complexity[0].toUpperCase() + complexity.slice(1);
     return (
-        <button id={`${complexity}-btn`} className={`complexity-btn ${isActive ? "": 'inactive' }`} onClick={() => handleClick(complexity)}>
+        <button className={`${styles[`${complexity}Btn`]} ${isActive ? "": 'inactive' }`} onClick={() => handleClick(complexity)}>
         {capitalizedComplexity}
         </button>
     )
@@ -19,7 +20,7 @@ function ComplexityButton({complexity, handleClick, isActive}) {
 
 function ButtonContainer({ handleClick, activeMap }) {
     return (
-        <div id="btn-container">
+        <div className={styles.btnContainer}>
           {complexities.map((complexity) => (
               <ComplexityButton key={complexity} complexity={complexity} handleClick={handleClick} isActive={activeMap[complexity]}/>
           ))}
@@ -125,7 +126,7 @@ export function ComplexityGraph() {
   }
 
   return (
-    <div id="graph">
+    <div className={styles.graph}>
       <ButtonContainer handleClick={handleClick} activeMap={isActive} />
       <ComplexityGraphChart activeMap={isActive} />
     </div>

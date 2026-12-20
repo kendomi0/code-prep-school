@@ -1,5 +1,6 @@
 import { factorial, capitalize, count, isDecimal, isInScientificNotation } from "../../lib/utils.js";
 import { useState, useRef } from 'react';
+import styles from "./TimeComplexityBasics.module.css";
 
 const logComplexities = ["logarithmic", "linearithmic"]
 
@@ -64,27 +65,27 @@ function BigOWithCustomN({complexity, bigO, n}) {
     if (complexity == "linearithmic") {
         return (
             <>
-            {bigOBeforeN}<span className="chosen-num">{n}</span>{inBetween}<span className="chosen-num">{n}</span>{bigOAfterN}
+            {bigOBeforeN}<span className="chosen-num">{n}</span>{inBetween}<span className={styles.chosenNum}>{n}</span>{bigOAfterN}
             </>
         )
     }
     if (complexity == "quadratic") {
         return (
             <>
-            {bigOBeforeN}<span className="chosen-num">{n}</span><sup>2</sup>&#41;
+            {bigOBeforeN}<span className={styles.chosenNum}>{n}</span><sup>2</sup>&#41;
             </>
         )
     }
     if (complexity == "exponential") {
         return (
             <>
-            O&#40;2<span className="chosen-num"><sup>{n}</sup></span>&#41;
+            O&#40;2<span className={styles.chosenNum}><sup>{n}</sup></span>&#41;
             </>
         )
     }
     return (
         <>
-            {bigOBeforeN}<span className="chosen-num">{n}</span>{bigOAfterN}
+            {bigOBeforeN}<span className={styles.chosenNum}>{n}</span>{bigOAfterN}
         </>
     )
 }
@@ -99,8 +100,8 @@ function ComplexityExcerpt({complexity, bigO, n}) {
     }
     return (
         <>
-        When n=<span className="chosen-num">{n}</span>, {bigOHtml(bigO)} = <BigOWithCustomN complexity={complexity} bigO={bigO} n={n}/> {logComplexities.includes(complexity) ? "≈" : "="} 
-        <span id={`${complexity}-ops`} className="ops">{calculateComplexity({complexity, n})}</span> operations.
+        When n=<span className={styles.chosenNum}>{n}</span>, {bigOHtml(bigO)} = <BigOWithCustomN complexity={complexity} bigO={bigO} n={n}/> {logComplexities.includes(complexity) ? "≈" : "="} 
+        <span className={`${styles[`${complexity}-ops`]} ${styles.ops}`}>{calculateComplexity({complexity, n})}</span> operations.
         </>
     )
 }
@@ -136,13 +137,13 @@ export function ComplexityCalculator() {
     return (
         <>
             <input
-            id="num-input"
+            className={styles.numInput}
             type="number"
             placeholder="Enter a number from 1 to 50"
             ref={refElement}
             onChange={handleChange}
             />
-            <button id="demo-btn" onClick={handleClick} style={{cursor: isValid ? 'pointer' : 'not-allowed'}} className={isValid ? '' : 'inactive'} disabled={!isValid}>{isValid ? 'Get Results' : 'Enter a number from 1 to 50'}</button>
+            <button onClick={handleClick} style={{cursor: isValid ? 'pointer' : 'not-allowed'}} className={`${styles.demoBtn} ${isValid ? '' : 'inactive'}`} disabled={!isValid}>{isValid ? 'Get Results' : 'Enter a number from 1 to 50'}</button>
             <div
                 id="invalid-number-input"
                 className="invalid-input-msg"
