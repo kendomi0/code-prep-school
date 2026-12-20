@@ -1,9 +1,12 @@
 import js from "@eslint/js";
 import globals from "globals";
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 import vitestGlobals from "eslint-plugin-vitest-globals";
 
 export default defineConfig([
+  globalIgnores([
+    "dist/**",
+  ]),
   {
     rules: {
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
