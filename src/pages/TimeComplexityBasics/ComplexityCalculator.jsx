@@ -144,13 +144,6 @@ export function ComplexityCalculator() {
             onChange={handleChange}
             />
             <button onClick={handleClick} style={{cursor: isValid ? 'pointer' : 'not-allowed'}} className={`${styles.demoBtn} ${isValid ? '' : 'inactive'}`} disabled={!isValid}>{isValid ? 'Get Results' : 'Enter a number from 1 to 50'}</button>
-            <div
-                id="invalid-number-input"
-                className="invalid-input-msg"
-                style={{ display: "none" }}
-            >
-                Use a number from 1 to 50.
-            </div>
             <ComplexitySection n={n}/>
         </>
     )
