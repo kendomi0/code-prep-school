@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import globals from "globals";
 import { defineConfig, globalIgnores } from "eslint/config";
 import vitestGlobals from "eslint-plugin-vitest-globals";
+import reactHooks from 'eslint-plugin-react-hooks';
 
 export default defineConfig([
   globalIgnores([
@@ -12,6 +13,7 @@ export default defineConfig([
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
+  reactHooks.configs.flat.recommended,
   {
     files: ["**/*.{js,mjs,cjs,jsx}"],
     plugins: { js },
