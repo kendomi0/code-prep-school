@@ -1,5 +1,4 @@
 import { PageLayout } from "../components/PageLayout.jsx";
-import { CodeBlock } from "../components/CodeBlock.jsx";
 import { Quiz } from "../components/Quiz/Quiz.jsx";
 
 const commonQuestion = "What is the time complexity of the given code?"
