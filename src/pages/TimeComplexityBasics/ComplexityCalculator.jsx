@@ -65,7 +65,7 @@ function BigOWithCustomN({complexity, bigO, n}) {
     if (complexity == "linearithmic") {
         return (
             <>
-            {bigOBeforeN}<span className="chosen-num">{n}</span>{inBetween}<span className={styles.chosenNum}>{n}</span>{bigOAfterN}
+            {bigOBeforeN}<span className={styles.chosenNum}>{n}</span>{inBetween}<span className={styles.chosenNum}>{n}</span>{bigOAfterN}
             </>
         )
     }
