@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom'
-import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from 'react-router-dom'
+import { useState } from "react";
 import { capitalizeAllWords } from "../../lib/utils.js";
 import styles from "./Header.module.css";
 
@@ -28,7 +27,7 @@ const algorithmsPaths = Object.fromEntries(
     )
 )
 
-function NavLinks({category, isMobile}) {
+function NavLinks({category, isMobile, handleLinkClick}) {
     const categories = {
         timeComplexity: timeComplexityPaths,
         algorithms: algorithmsPaths
@@ -37,19 +36,25 @@ function NavLinks({category, isMobile}) {
     <>
         {Object.entries(categories[category]).map(
             ([page, path]) => (
-                <Link to={path} key={page} className={ isMobile ? styles.mobileNavItem : styles.navItem }>{capitalizeAllWords(page)}</Link>
+                <Link to={path} key={page} onClick={handleLinkClick} className={ isMobile ? styles.mobileNavItem : styles.navItem }>{capitalizeAllWords(page)}</Link>
             )
         )}
     </>
     )
 }
 
-function MobileHeader() {
-    const currentPage = useLocation();
-
+function MobileHeader({currentPage}) {
     const [isDropdownOpen, setDropdownOpen] = useState(false);
     const [isSubdropdownOpen, setSubdropdownOpen] = useState(
         {});
+
+    const handleLinkClick = (e) => {
+        const linkPath = e.currentTarget.pathname;
+        if (linkPath == currentPage) {
+            setDropdownOpen(false);
+            setSubdropdownOpen({});
+        }
+    }
 
     const handleDropdownClick = (e) => {
         e.stopPropagation();
@@ -62,14 +67,9 @@ function MobileHeader() {
         )
     }
 
-    useEffect(() => {
-        setDropdownOpen(false);
-        setSubdropdownOpen({});
-    }, [currentPage]);
-
     return (
             <header className={styles.mobileHeader}>
-            <Link to="/" className={styles.mobileTitle}>CodePrepSchool</Link>
+            <Link to="/" className={styles.mobileTitle} onClick={handleLinkClick}>CodePrepSchool</Link>
             <nav className={styles.mobileNav}>
                 <div className={styles.mobileMenuIcon}>
                     <i className="fa-solid fa-bars fa-xl" onClick={handleDropdownClick}></i>
@@ -81,7 +81,7 @@ function MobileHeader() {
                             </div>
                             <div className={styles.mobileNavLinks}
                             style={{ display: isSubdropdownOpen["time complexity"] ? "block" : "none" }}>
-                                <NavLinks category="timeComplexity" isMobile={ true } />
+                                <NavLinks category="timeComplexity" isMobile={ true } handleLinkClick={handleLinkClick} />
                             </div>
                         </div>
                         <div className={`${styles.mobileDropdown} ${styles.dropdownAlgorithms}`}>
@@ -91,7 +91,7 @@ function MobileHeader() {
                             </div>
                             <div className={styles.mobileNavLinks}
                             style={{ display: isSubdropdownOpen["algorithms"] ? "block" : "none" }}>
-                                <NavLinks category="algorithms" isMobile = { true } />
+                                <NavLinks category="algorithms" isMobile = { true } handleLinkClick={handleLinkClick} />
                             </div>
                         </div>
                     </div>
@@ -130,10 +130,11 @@ function DesktopHeader () {
 }
 
 export function Header() {
+    const pageName = useLocation();
     return (
         <>
             <DesktopHeader />
-            <MobileHeader />
+            <MobileHeader key={pageName.pathname} currentPage={pageName.pathname}/>
         </>
     )
 }
