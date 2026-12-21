@@ -1,6 +1,5 @@
 import { PageLayout } from "../components/PageLayout.jsx";
 import { CodeBlock } from "../components/CodeBlock.jsx";
-import { Link } from "react-router-dom";
 
 export function BuiltInMethods() {
     return (
@@ -447,9 +446,9 @@ export function BuiltInMethods() {
             <p>
             For time complexities of other built-in methods, you can check out
             the{' '}
-                <Link to ="https://pythoncomplexity.com/"
-                    >Python Time & Space Complexity website
-                </Link>.
+                <a href="https://pythoncomplexity.com/" target="_blank" rel="noopener noreferrer">
+                    Python Time & Space Complexity website
+                </a>.
             </p>
         </PageLayout>
         </>
