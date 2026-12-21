@@ -189,8 +189,8 @@ export function IntroToAlgorithms() {
         <CodeBlock>
     {`
     for i = 2 to A.length: # We are now on i = 3
-    if A[3] > max: # Current i is 3, so we compare A[3], which is 3, but 3 < 5
-        max = A[3] # Since the condition is false, this line doesn't execute
+      if A[3] > max: # Current i is 3, so we compare A[3], which is 3, but 3 < 5
+          max = A[3] # Since the condition is false, this line doesn't execute
     `}
         </CodeBlock>
 
@@ -255,7 +255,7 @@ export function IntroToAlgorithms() {
     {`
     for i = 1 to A.length: # We are now on i = 2
         if target = A[2]: # Target is 3, and A[2] = 5. 3 != 5, so we do not return.
-        return "Found target"
+            return "Found target"
     `}
         </CodeBlock>
 

@@ -44,9 +44,9 @@ const timeComplexityQnas = {
     question: commonQuestion,
     code: `
     state_capitals = {
-    "California": "Sacramento",
-    "New York": "Albany",
-    "Texas": "Austin",
+      "California": "Sacramento",
+      "New York": "Albany",
+      "Texas": "Austin",
     }
     print(state_capitals["Texas"])
     `,
@@ -112,12 +112,12 @@ const timeComplexityQnas = {
     question: "What is the best-case time complexity of the given code? Assume target is a random digit from 1-5.",
     code: `
     for i in range(1, 6):
-    if i == target:
-        print("Target found")
-        break
+      if i == target:
+          print("Target found")
+          break
     `,
     answers: {
-        a: " Ω(1)",
+        a: "Ω(1)",
         b: "Ω(n)",
         c: "Ω(n²)",
     },
