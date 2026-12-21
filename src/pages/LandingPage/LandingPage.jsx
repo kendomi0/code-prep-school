@@ -40,7 +40,7 @@ export function LandingPage() {
                     </p>
                     </Link>
 
-                    <Link to="intro-to-algorithms" className={styles.landingPageButton}>
+                    <Link to="/intro-to-algorithms" className={styles.landingPageButton}>
                     <div className={styles.landingPageButtonText}>
                         <p className={styles.landingPageButtonTitle}>Algorithms</p>
                         <svg
