@@ -218,7 +218,7 @@ export function BubbleSort() {
 
             <CodeBlock>
   {`
-  # Assume arr is an array of numbers
+  # Assume A is an array of numbers
   n = len(A)
   for i in range(n-1):
       for j in range(n-i-1):
