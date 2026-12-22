@@ -50,7 +50,7 @@ const getBigOParts = (bigO) => {
     return [bigOBeforeN, bigOAfterN, inBetween]
 }
 
-function bigOHtml(bigO) {
+function BigOHtml({bigO}) {
     if (bigO == bigOComplexities["quadratic"]) {
         return <>O(n<sup>2</sup>)</>
     }
@@ -100,7 +100,7 @@ function ComplexityExcerpt({complexity, bigO, n}) {
     }
     return (
         <>
-        When n=<span className={styles.chosenNum}>{n}</span>, {bigOHtml(bigO)} = <BigOWithCustomN complexity={complexity} bigO={bigO} n={n}/> {logComplexities.includes(complexity) ? "≈" : "="} 
+        When n=<span className={styles.chosenNum}>{n}</span>, <BigOHtml bigO={bigO} /> = <BigOWithCustomN complexity={complexity} bigO={bigO} n={n}/> {logComplexities.includes(complexity) ? "≈" : "="} 
         <span className={`${styles[`${complexity}-ops`]} ${styles.ops}`}>{calculateComplexity(complexity, n)}</span> operations.
         </>
     )
@@ -111,7 +111,7 @@ function ComplexitySection({n}) {
         <>
             {Object.entries(bigOComplexities).map(([complexity, bigO], index) => (
                 <p key={complexity}>
-                    {index+1}. <span className="inline-code">{bigOHtml(bigO)}</span>: {capitalize(complexity)}{complexity == "linearithmic" ? "/loglinear" : ""} time complexity. <ComplexityExcerpt complexity={complexity} bigO={bigO} n={n} />
+                    {index+1}. <span className="inline-code"><BigOHtml bigO={bigO} /></span>: {capitalize(complexity)}{complexity == "linearithmic" ? "/loglinear" : ""} time complexity. <ComplexityExcerpt complexity={complexity} bigO={bigO} n={n} />
                 </p> 
             ))}
         </>
