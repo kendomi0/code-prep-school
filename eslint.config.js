@@ -26,7 +26,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["**/*.test.js", "**/*.spec.js"],
+    files: ["**/*.test.{js,jsx}", "**/*.spec.{js,jsx}"],
     ...vitestGlobals.configs["flat/recommended"],
   },
 ]);
