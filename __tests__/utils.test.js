@@ -1,6 +1,6 @@
 import { reverseMap, capitalize, capitalizeAllWords, factorial, count, isDecimal, isInScientificNotation, addTrailingSpaces } from "../src/lib/utils.js";
 
-it("reverses a map", () => {
+test("reverseMap()", () => {
   let testMap = new Map([
     ["a", 1],
     ["b", 2],
@@ -18,12 +18,10 @@ test("capitalize()", () => {
   expect(capitalize(greeting)).toBe("Hello!")
 })
 
-describe("capitalizeAllWords()" , () => {
-  it("capitalizes the first letter of all words", () => {
-    const sentence = "I'm going to see my sister-in-law. She's coming tomorrow."
-    const capitalizedSentence = capitalizeAllWords(sentence)
-    expect(capitalizedSentence).toBe("I'm Going To See My Sister-In-Law. She's Coming Tomorrow.")
-  })
+test("capitalizeAllWords()" , () => {
+  const sentence = "I'm going to see my sister-in-law. She's coming tomorrow."
+  const capitalizedSentence = capitalizeAllWords(sentence)
+  expect(capitalizedSentence).toBe("I'm Going To See My Sister-In-Law. She's Coming Tomorrow.")
 })
 
 test("factorial()", () => {
