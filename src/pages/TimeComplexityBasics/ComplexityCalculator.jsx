@@ -15,7 +15,7 @@ const complexityFunctions = (
     }
 )
 
-const calculateComplexity = (complexity, n) => {
+export const calculateComplexity = (complexity, n) => {
     let calculation = null;
     const decimalPlaces = 3;
     if (n) {
@@ -40,7 +40,7 @@ const bigOComplexities = {
     "factorial": "O(n!)"
 }
 
-const getBigOParts = (bigO) => {
+export const getBigOParts = (bigO) => {
     const numberOfNs = count(bigO, "n")
     const indexOfN = bigO.indexOf("n");
     const bigOBeforeN = bigO.slice(0, indexOfN)
