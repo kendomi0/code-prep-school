@@ -1,9 +1,23 @@
 import { PageLayout } from "../../components/PageLayout.jsx";
-import { ComplexityGraph } from "./ComplexityGraph.jsx";
 import { ComplexityCalculator } from "./ComplexityCalculator.jsx";
 import { CodeBlock } from "./../../components/CodeBlock.jsx";
 import { Link } from "react-router-dom";
 import styles from "./TimeComplexityBasics.module.css";
+import { lazy, Suspense } from "react";
+
+const ComplexityGraph = lazy(() =>
+  import("./ComplexityGraph.jsx").then((module) => ({
+    default: module.ComplexityGraph,
+  })),
+);
+
+function LoadingText() {
+  return (
+    <p style={{ textAlign: "center", fontSize: "1.5rem" }}>
+      Loading graph...
+    </p>
+  )
+}
 
 export function TimeComplexityBasics() {
     return (
@@ -201,7 +215,9 @@ export function TimeComplexityBasics() {
           hide graphs of their growth rates.
         </p>
 
-        <ComplexityGraph />
+        <Suspense fallback={<LoadingText />}>
+          <ComplexityGraph />
+        </Suspense>
 
         <p className={styles.constantGraphDisclaimer}>
           Disclaimer: O(1) doesn't necessarily mean the number of operations
