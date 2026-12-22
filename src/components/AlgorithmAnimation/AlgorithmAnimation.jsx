@@ -149,7 +149,7 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
 
             <p className={`${styles.invalidListMsg} invalid-input-msg`}>&nbsp;</p>
 
-            <div className={`${styles.speedBtnSection} ${!isInactive & !isCompleted ? '': 'hidden'}`}>
+            <div className={`${styles.speedBtnSection} ${!isInactive && !isCompleted ? '': 'hidden'}`}>
                 <p className={styles.speedText}>
                     {isReady ? 'Select': 'Change'} speed:
                 </p>
