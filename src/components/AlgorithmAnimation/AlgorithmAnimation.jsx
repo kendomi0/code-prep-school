@@ -42,11 +42,9 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
     const [state, setState] = useState("inactive");
 
     const [speed, setSpeed] = useState(null);
-    const speedRef = useRef();
-    speedRef.current = speed;
 
+    const speedRef = useRef();
     const stateRef = useRef();
-    stateRef.current = state;
 
     const [isValid, setValid] = useState(false);
     const [input, setInput] = useState(null);
@@ -59,41 +57,41 @@ export function AlgorithmAnimation({pseudocode, variableChanges, generateSteps, 
     const isPaused = state == "paused";
     const isResumed = state == "resumed";
     const isCompleted = state == "completed";
-
     
-    useEffect(() => {
-        if (steps.length > 0 && (isResumed || isPlaying)) {
-            runInSteps()
-        }
-     }, [steps, state])
-    
-
     const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
-    const runInSteps = async () => {
-        let aSteps = await steps;
-        for (const [index, step] of aSteps.entries()) {
-            const currentSpeed = speedRef.current
-            const currentState = stateRef.current
-            if (step == undefined) {
-                continue;
+    useEffect(() => {
+        const runInSteps = async () => {
+            let aSteps = await steps;
+            for (const [index, step] of aSteps.entries()) {
+                const currentSpeed = speedRef.current
+                const currentState = stateRef.current
+                if (step == undefined) {
+                    continue;
+                }
+                if (currentState == 'paused') {
+                    break;
+                }
+                if (currentState == 'inactive') {
+                    setSteps([])
+                    break;
+                }
+                if (Array.isArray(step)) {
+                    step.forEach(({ fn, args }) => fn(...args));
+                } else {
+                    step.fn(...step.args);
+                }
+                await delay(speeds[currentSpeed]);
+                aSteps[index] = undefined;
             }
-            if (currentState == 'paused') {
-                break;
-            }
-            if (currentState == 'inactive') {
-                setSteps([])
-                break;
-            }
-            if (Array.isArray(step)) {
-                step.forEach(({ fn, args }) => fn(...args));
-            } else {
-                step.fn(...step.args);
-            }
-            await delay(speeds[currentSpeed]);
-            aSteps[index] = undefined;
         }
-    } 
+
+        stateRef.current = state;
+        speedRef.current = speed;
+        if (steps.length > 0 && (state == 'resumed'|| state == 'playing')) {
+            runInSteps()
+        }
+     }, [steps, state, speed])
 
     function handleStateButtonClick(givenState) {
         setState(givenState);
