@@ -4,12 +4,12 @@ import { capitalize } from "../../lib/utils.js";
 
 const speeds = {"slow": 2000, "medium": 1000, "fast": 500, "fastest": 200}
 
-const errorMessages = {
+export const errorMessages = {
     invalidLength: "Enter between 2 and 10 numbers",
     invalidChar: "Enter only numbers and commas",
 };
 
-function parseInput(input) {
+export function parseInput(input) {
     if (!input)
         return errorMessages["invalidLength"] ?? "";
 
