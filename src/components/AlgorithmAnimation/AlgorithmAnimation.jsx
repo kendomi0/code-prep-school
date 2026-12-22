@@ -9,7 +9,7 @@ export const errorMessages = {
     invalidChar: "Enter only numbers and commas",
 };
 
-export function parseInput(input) {
+export const parseInput = (input) => {
     if (!input)
         return errorMessages["invalidLength"] ?? "";
 
@@ -27,12 +27,12 @@ export function parseInput(input) {
     return inputArr.map((num) => Number(num));
 }
 
-export function addStep(steps, fn, ...args) {
+export const addStep = (steps, fn, ...args) => {
   steps.push({ fn, args });
 }
 
 
-export function addGroupedSteps(steps, fnArr) {
+export const addGroupedSteps = (steps, fnArr) => {
   steps.push(fnArr);
 }
 

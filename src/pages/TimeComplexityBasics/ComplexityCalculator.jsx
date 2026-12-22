@@ -15,7 +15,7 @@ const complexityFunctions = (
     }
 )
 
-function calculateComplexity({complexity, n}) {
+const calculateComplexity = (complexity, n) => {
     let calculation = null;
     const decimalPlaces = 3;
     if (n) {
@@ -40,7 +40,7 @@ const bigOComplexities = {
     "factorial": "O(n!)"
 }
 
-function getBigOParts(bigO) {
+const getBigOParts = (bigO) => {
     const numberOfNs = count(bigO, "n")
     const indexOfN = bigO.indexOf("n");
     const bigOBeforeN = bigO.slice(0, indexOfN)
@@ -101,7 +101,7 @@ function ComplexityExcerpt({complexity, bigO, n}) {
     return (
         <>
         When n=<span className={styles.chosenNum}>{n}</span>, {bigOHtml(bigO)} = <BigOWithCustomN complexity={complexity} bigO={bigO} n={n}/> {logComplexities.includes(complexity) ? "≈" : "="} 
-        <span className={`${styles[`${complexity}-ops`]} ${styles.ops}`}>{calculateComplexity({complexity, n})}</span> operations.
+        <span className={`${styles[`${complexity}-ops`]} ${styles.ops}`}>{calculateComplexity(complexity, n)}</span> operations.
         </>
     )
 }
