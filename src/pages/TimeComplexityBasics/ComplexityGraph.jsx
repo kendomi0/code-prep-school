@@ -5,8 +5,6 @@ import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement);
 import styles from "./TimeComplexityBasics.module.css";
 
-// Toggle buttons for graph
-
 const complexities = ["constant", "logarithmic", "linear", "linearithmic", "quadratic", "exponential", "factorial"]
 
 function ComplexityButton({complexity, handleClick, isActive}) {
