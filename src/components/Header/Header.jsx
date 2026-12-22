@@ -11,7 +11,7 @@ const algorithmsPages = [
     "intro to algorithms", "insertion sort", "bubble sort"
 ]
 
-const convertToPath = (page) => {
+export const convertToPath = (page) => {
     return "/" + page.toLowerCase().replaceAll(" ", "-")
 }
 
