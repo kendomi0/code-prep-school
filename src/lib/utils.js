@@ -51,11 +51,17 @@ export function capitalize(str) {
 }
 
 export function capitalizeAllWords(str) {
-  let capitalizedWords = str.split(" ").map((word) => capitalize(word)).join(" ")
+  let capitalizedWords = str
+    .split(" ")
+    .map((word) => capitalize(word))
+    .join(" ");
   if (str.includes("-")) {
-    capitalizedWords = capitalizedWords.split("-").map((phrase) => capitalize(phrase)).join("-")
+    capitalizedWords = capitalizedWords
+      .split("-")
+      .map((phrase) => capitalize(phrase))
+      .join("-");
   }
-  return capitalizedWords
+  return capitalizedWords;
 }
 
 export function count(str, char) {
@@ -63,15 +69,15 @@ export function count(str, char) {
 }
 
 export function isDecimal(num) {
-  return String(num).includes(".")
+  return String(num).includes(".");
 }
 
 export function isInScientificNotation(num) {
-  return String(num).includes("e")
+  return String(num).includes("e");
 }
 
 export function addTrailingSpaces(str, chars) {
-  return str + " ".repeat(chars - str.length)
+  return str + " ".repeat(chars - str.length);
 }
 
 export const ordinalNumbersList = {

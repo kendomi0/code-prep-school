@@ -5,17 +5,17 @@
 }
 
 .qTitle {
-    font-weight: 600;
+  font-weight: 600;
 }
 
 .quizAnswers {
-    display: flex;
-    padding-top:2rem;
-    flex-direction:column;
-    align-items: start;
-    gap: 2;
+  display: flex;
+  padding-top: 2rem;
+  flex-direction: column;
+  align-items: start;
+  gap: 2;
 }
 
 .message {
-    padding-top:1rem;
+  padding-top: 1rem;
 }

@@ -129,8 +129,8 @@ label {
 }
 
 pre {
-  border-radius:0.5rem;
-  overflow:hidden;
+  border-radius: 0.5rem;
+  overflow: hidden;
 }
 
 .new-section {
@@ -195,7 +195,7 @@ math {
 }
 
 .hidden {
-  display:none !important;
+  display: none !important;
 }
 
 @media (max-width: 1024px) {

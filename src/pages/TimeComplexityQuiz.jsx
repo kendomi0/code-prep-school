@@ -1,12 +1,12 @@
 import { PageLayout } from "../components/PageLayout.jsx";
 import { Quiz } from "../components/Quiz/Quiz.jsx";
 
-const commonQuestion = "What is the time complexity of the given code?"
+const commonQuestion = "What is the time complexity of the given code?";
 const commonAnswers = {
-    a: "O(1)",
-    b: "O(n)",
-    c: "O(n²)"
-}
+  a: "O(1)",
+  b: "O(n)",
+  c: "O(n²)",
+};
 
 const timeComplexityQnas = {
   q1: {
@@ -16,7 +16,7 @@ const timeComplexityQnas = {
     print(tongue_twister.count("p"))
     `,
     answers: commonAnswers,
-    correct: "b", 
+    correct: "b",
     messages: {
       a: "Not quite. It may seem like the time complexity would be constant because there are no explicitly written loops, but think about what the count() method actually does and how it would do it.",
       b: 'Correct! The time complexity is O(n), because the count() method internally iterates through every character in the object, which is tongue_twister, in order to find the number of total occurrences of the argument ("p") there are.',
@@ -109,7 +109,8 @@ const timeComplexityQnas = {
   },
 
   q7: {
-    question: "What is the best-case time complexity of the given code? Assume target is a random digit from 1-5.",
+    question:
+      "What is the best-case time complexity of the given code? Assume target is a random digit from 1-5.",
     code: `
     for i in range(1, 6):
       if i == target:
@@ -117,9 +118,9 @@ const timeComplexityQnas = {
           break
     `,
     answers: {
-        a: "Ω(1)",
-        b: "Ω(n)",
-        c: "Ω(n²)",
+      a: "Ω(1)",
+      b: "Ω(n)",
+      c: "Ω(n²)",
     },
     correct: "a",
     messages: {
@@ -181,11 +182,11 @@ const timeComplexityQnas = {
 };
 
 export function TimeComplexityQuiz() {
-    return (
-        <>
-            <PageLayout title="Time Complexity Quiz">
-                <Quiz qnas={timeComplexityQnas} />
-            </PageLayout>
-        </>
-    )
+  return (
+    <>
+      <PageLayout title="Time Complexity Quiz">
+        <Quiz qnas={timeComplexityQnas} />
+      </PageLayout>
+    </>
+  );
 }

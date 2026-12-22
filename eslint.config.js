@@ -2,12 +2,10 @@ import js from "@eslint/js";
 import globals from "globals";
 import { defineConfig, globalIgnores } from "eslint/config";
 import vitestGlobals from "eslint-plugin-vitest-globals";
-import reactHooks from 'eslint-plugin-react-hooks';
+import reactHooks from "eslint-plugin-react-hooks";
 
 export default defineConfig([
-  globalIgnores([
-    "dist/**",
-  ]),
+  globalIgnores(["dist/**"]),
   {
     rules: {
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
