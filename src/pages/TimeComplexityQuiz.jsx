@@ -104,7 +104,7 @@ const timeComplexityQnas = {
     messages: {
       a: "Not quite. Take a deeper look at what exactly this code is doing.",
       b: "Not quite. There may not be an explicit nested loop, but think about what the line in the loop body does.",
-      c: 'Correct! Strings are immutable, so string concatenations do not "add" to strings. Instead, they copy each letter into a new string. Because the time complexity of the outer loop is O(n), and the code inside the loop has a time complexity is O(n), we multiply to get O(n²).',
+      c: 'Correct! Strings are immutable, so string concatenations do not "add" to strings. Instead, they copy each letter into a new string. Because the time complexity of the outer loop is O(n), and the code inside the loop has a time complexity of O(n), we multiply to get O(n²).',
     },
   },
 
