@@ -26,7 +26,7 @@ function Pseudocode({ givenArray, linesToHighlight }) {
       showLineNumbers={true}
       linesToHighlight={linesToHighlight}
     >
-      {`  A = ${givenArray != null ? `[${givenArray}]` : ""}
+      {`  A = ${givenArray != null ? `[${givenArray}] # Given array` : ""}
   n = length(A)
   for i = 1 to n:
     for j = 1 to n - i:
