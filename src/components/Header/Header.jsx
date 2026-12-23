@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { capitalizeAllWords } from "../../lib/utils.js";
+import { convertToPath } from "./Header.utils.js";
 import styles from "./Header.module.css";
 
 const timeComplexityPages = [
@@ -17,10 +18,6 @@ const algorithmsPages = [
   "insertion sort",
   "bubble sort",
 ];
-
-export const convertToPath = (page) => {
-  return "/" + page.toLowerCase().replaceAll(" ", "-");
-};
 
 const timeComplexityPaths = Object.fromEntries(
   timeComplexityPages.map((page) => [page, convertToPath(page)]),

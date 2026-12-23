@@ -1,37 +1,12 @@
+import { capitalize } from "../../lib/utils.js";
 import {
-  factorial,
-  capitalize,
-  count,
-  isDecimal,
-  isInScientificNotation,
-} from "../../lib/utils.js";
+  getBigOParts,
+  calculateComplexity,
+} from "./ComplexityCalculator.utils.js";
 import { useState, useRef } from "react";
 import styles from "./TimeComplexityBasics.module.css";
 
 const logComplexities = ["logarithmic", "linearithmic"];
-
-const complexityFunctions = {
-  logarithmic: (n) => Math.log2(n),
-  linear: (n) => n,
-  linearithmic: (n) => n * Math.log2(n),
-  quadratic: (n) => n ** 2,
-  exponential: (n) => 2 ** n,
-  factorial: (n) => factorial(n),
-};
-
-export const calculateComplexity = (complexity, n) => {
-  let calculation = null;
-  const decimalPlaces = 3;
-  if (n) {
-    calculation = complexityFunctions[complexity](Number(n));
-    if (isInScientificNotation(calculation)) {
-      calculation = calculation.toExponential(decimalPlaces);
-    } else if (isDecimal(calculation)) {
-      calculation = calculation.toFixed(decimalPlaces);
-    }
-  }
-  return calculation;
-};
 
 const bigOComplexities = {
   constant: "O(1)",
@@ -41,23 +16,6 @@ const bigOComplexities = {
   quadratic: "O(n^2)",
   exponential: "O(2^n)",
   factorial: "O(n!)",
-};
-
-export const getBigOParts = (bigO) => {
-  const numberOfNs = count(bigO, "n");
-  const indexOfN = bigO.indexOf("n");
-  const bigOBeforeN = bigO.slice(0, indexOfN);
-  let bigOAfterN = bigO.slice(indexOfN + 1);
-  bigOAfterN =
-    numberOfNs > 1 ? bigOAfterN.slice(bigOAfterN.indexOf("n") + 1) : bigOAfterN;
-  const inBetween =
-    numberOfNs > 1
-      ? bigO
-          .replace(bigOBeforeN, "")
-          .replace(bigOAfterN, "")
-          .replaceAll("n", "")
-      : "";
-  return [bigOBeforeN, bigOAfterN, inBetween];
 };
 
 function BigOHtml({ bigO }) {

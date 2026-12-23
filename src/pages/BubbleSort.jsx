@@ -4,11 +4,11 @@ import {
   BasedIndexCodeBlock,
   IndexSwitch,
 } from "../components/BasedIndexCodeBlock/BasedIndexCodeBlock.jsx";
+import { AlgorithmAnimation } from "../components/AlgorithmAnimation/AlgorithmAnimation.jsx";
 import {
-  AlgorithmAnimation,
   addStep,
   addGroupedSteps,
-} from "../components/AlgorithmAnimation/AlgorithmAnimation.jsx";
+} from "../components/AlgorithmAnimation/AlgorithmAnimation.utils.js";
 import {
   convertBoolean,
   ordinalNumbersList,

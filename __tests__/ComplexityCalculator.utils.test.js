@@ -1,7 +1,7 @@
 import {
   calculateComplexity,
   getBigOParts,
-} from "../src/pages/TimeComplexityBasics/ComplexityCalculator.jsx";
+} from "../src/pages/TimeComplexityBasics/ComplexityCalculator.utils.js";
 
 describe("calculateComplexity()", () => {
   describe("calculates time complexity (whole number outputs)", () => {

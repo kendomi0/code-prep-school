@@ -3,7 +3,7 @@ import {
   errorMessages,
   addStep,
   addGroupedSteps,
-} from "../src/components/AlgorithmAnimation/AlgorithmAnimation.jsx";
+} from "../src/components/AlgorithmAnimation/AlgorithmAnimation.utils.js";
 
 describe("parseInput()", () => {
   it("invalidates input of less than 2 numbers", () => {
