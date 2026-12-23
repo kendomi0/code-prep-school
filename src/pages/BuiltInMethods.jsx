@@ -122,8 +122,7 @@ export function BuiltInMethods() {
     shows.append(None) # Add a value of "None" to the end of the list as a placeholder
     i = len(shows) - 1 # The last index in the array, creates basis for backwards loop
     while i > 2: # The loop goes on as long as the index is higher than the given index
-        shows[i] = shows[i - 1] # Change the value at the current index to the value
-                                # that's at the previous index (Shift value to the right)
+        shows[i] = shows[i - 1] # Change the value at the current index to the value that's at the previous index (Shift value to the right)
         i -= 1 # Decrease i by 1, so the loop can continue going backwards
     shows[2] = "Reba" # Change the value at the second index to the given value
     `}
