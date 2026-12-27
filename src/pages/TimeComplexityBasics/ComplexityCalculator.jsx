@@ -36,14 +36,15 @@ function BigOHtml({ bigO }) {
 }
 
 function BigOWithCustomN({ complexity, bigO, n }) {
+  let nValue = n ?? 'x'
   const [bigOBeforeN, bigOAfterN, inBetween] = getBigOParts(bigO);
   if (complexity == "linearithmic") {
     return (
       <>
         {bigOBeforeN}
-        <span className={styles.chosenNum}>{n}</span>
+        <span className={styles.chosenNum}>{nValue}</span>
         {inBetween}
-        <span className={styles.chosenNum}>{n}</span>
+        <span className={styles.chosenNum}>{nValue}</span>
         {bigOAfterN}
       </>
     );
@@ -52,7 +53,7 @@ function BigOWithCustomN({ complexity, bigO, n }) {
     return (
       <>
         {bigOBeforeN}
-        <span className={styles.chosenNum}>{n}</span>
+        <span className={styles.chosenNum}>{nValue}</span>
         <sup>2</sup>&#41;
       </>
     );
@@ -62,7 +63,7 @@ function BigOWithCustomN({ complexity, bigO, n }) {
       <>
         O&#40;2
         <span className={styles.chosenNum}>
-          <sup>{n}</sup>
+          <sup>{nValue}</sup>
         </span>
         &#41;
       </>
@@ -71,7 +72,7 @@ function BigOWithCustomN({ complexity, bigO, n }) {
   return (
     <>
       {bigOBeforeN}
-      <span className={styles.chosenNum}>{n}</span>
+      <span className={styles.chosenNum}>{nValue}</span>
       {bigOAfterN}
     </>
   );
@@ -88,12 +89,13 @@ function ComplexityExcerpt({ complexity, bigO, n }) {
   }
   return (
     <>
-      When n=<span className={styles.chosenNum}>{n}</span>,{" "}
+      When n=<span className={styles.chosenNum}>{n ?? "x"}</span>,{" "}
       <BigOHtml bigO={bigO} /> ={" "}
       <BigOWithCustomN complexity={complexity} bigO={bigO} n={n} />{" "}
       {logComplexities.includes(complexity) ? "≈" : "="}
+      {" "}
       <span className={`${styles[`${complexity}-ops`]} ${styles.ops}`}>
-        {calculateComplexity(complexity, n)}
+        {calculateComplexity(complexity, n) ?? "y"}
       </span>{" "}
       operations.
     </>
