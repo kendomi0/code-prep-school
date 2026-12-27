@@ -1,5 +1,6 @@
 name: Lint check
-on: push # Will be changed to PR once the workflow is tested
+on:
+    pull_request:
 jobs:
   build:
     runs-on: ubuntu-latest
