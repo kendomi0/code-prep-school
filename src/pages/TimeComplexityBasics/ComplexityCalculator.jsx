@@ -5,6 +5,7 @@ import {
 } from "./ComplexityCalculator.utils.js";
 import { useState, useRef } from "react";
 import styles from "./TimeComplexityBasics.module.css";
+import { Info } from 'akar-icons';
 
 const logComplexities = ["logarithmic", "linearithmic"];
 
@@ -152,6 +153,12 @@ export function ComplexityCalculator() {
       >
         {isValid ? "Get Results" : "Enter a number from 1 to 50"}
       </button>
+      <div style={{ display: "flex", flexDirection: "row", paddingTop: "1rem", alignItems: "center" }}>
+        <p style={{ fontSize: "1rem", margin: "0rem", display: "inline" }}>
+          <Info strokeWidth={2} size={36} color="#EBE3A0" size={"1.2rem"} style={{display: "inline", verticalAlign: "middle"}}  />
+          &nbsp;
+          x and y are placeholder values for n and the number of operations.</p>
+      </div>
       <ComplexitySection n={n} />
     </>
   );
