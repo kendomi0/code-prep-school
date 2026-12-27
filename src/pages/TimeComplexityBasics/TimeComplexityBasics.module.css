@@ -12,10 +12,11 @@
 
 .demoBtn {
   width: fit-content;
+  height: fit-content;
 }
 
 .numInput {
-  margin-right: 10px;
+  margin-bottom:0 !important;
 }
 
 .btnContainer {

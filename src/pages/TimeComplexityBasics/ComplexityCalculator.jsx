@@ -138,22 +138,24 @@ export function ComplexityCalculator() {
 
   return (
     <>
-      <input
-        className={styles.numInput}
-        type="number"
-        placeholder="Enter a number from 1 to 50"
-        ref={refElement}
-        onChange={handleChange}
-      />
-      <button
-        onClick={handleClick}
-        style={{ cursor: isValid ? "pointer" : "not-allowed" }}
-        className={`${styles.demoBtn} ${isValid ? "" : "inactive"}`}
-        disabled={!isValid}
-      >
-        {isValid ? "Get Results" : "Enter a number from 1 to 50"}
-      </button>
-      <div style={{ display: "flex", flexDirection: "row", paddingTop: "1rem", alignItems: "center" }}>
+      <div class="flex-row-responsive" style={{ gap: 15 }}>
+        <input
+          className={styles.numInput}
+          type="number"
+          placeholder="Enter a number from 1 to 50"
+          ref={refElement}
+          onChange={handleChange}
+        />
+        <button
+          onClick={handleClick}
+          style={{ cursor: isValid ? "pointer" : "not-allowed" }}
+          className={`${styles.demoBtn} ${isValid ? "" : "inactive"}`}
+          disabled={!isValid}
+        >
+          {isValid ? "Get Results" : "Enter a number from 1 to 50"}
+        </button>
+      </div>
+      <div style={{ display: "flex", flexDirection: "row", paddingTop: "2.5rem", alignItems: "center" }}>
         <p style={{ fontSize: "1rem", margin: "0rem", display: "inline" }}>
           <Info strokeWidth={2} size={36} color="#EBE3A0" size={"1.2rem"} style={{display: "inline", verticalAlign: "middle"}}  />
           &nbsp;
