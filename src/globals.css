@@ -198,6 +198,11 @@ math {
   display: none !important;
 }
 
+.flex-row-responsive {
+  display: flex;
+  flex-direction: row;
+}
+
 @media (max-width: 1024px) {
   .content-container {
     max-width: 100%;
@@ -259,5 +264,11 @@ math {
   }
   td:nth-of-type(4):before {
     content: "Reason";
+  }
+}
+
+@media (max-width: 800px) {
+  .flex-row-responsive {
+    flex-direction: column;
   }
 }
